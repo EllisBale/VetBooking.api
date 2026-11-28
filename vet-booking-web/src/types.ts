@@ -48,3 +48,44 @@ export interface AppointmentSummaryResponse {
     vetName: string;
     examRoom: string;
 }
+
+
+
+export interface AppointmentDetailResponse {
+    id: number;
+    startUtc: string;
+    endUtc: string;
+    status: string;
+    notes: string | null;
+    examRoom: string;
+    appointmentType: {
+        id: number;
+        name: string;
+        durationInMinutes: number;
+        price: number;
+    }
+    pet: {
+        id: number;
+        name: string;
+        species: string;
+        breed: string;
+        dateOfBirth: string;
+        isDeceased: boolean;
+        deceasedDate: string;
+        ownerId: number;
+    }
+
+    vet: {
+        id: number;
+        name: string;
+        specialisation: string;
+        email: string;
+        phoneNumber: string;
+    }
+
+    ownerId: number;
+    ownerName: string;
+    ownerPhoneNumber: string;
+    ownerEmail: string;
+
+}

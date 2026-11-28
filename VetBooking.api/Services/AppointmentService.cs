@@ -25,6 +25,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
                 ExamRoom = app.ExamRoom,
                 OwnerId = app.OwnerId,
                 OwnerName = app.Owner.Name,
+                OwnerEmail = app.Owner.Email,
                 OwnerPhoneNumber = app.Owner.PhoneNumber,
 
                 AppointmentType = new AppointmentTypeResponse
@@ -102,6 +103,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
             ExamRoom = app.ExamRoom,
             OwnerId = app.OwnerId,
             OwnerName = app.Owner.Name,
+            OwnerEmail = app.Owner.Email,
             OwnerPhoneNumber = app.Owner.PhoneNumber,
 
             AppointmentType = new AppointmentTypeResponse
