@@ -9,9 +9,9 @@ namespace VetBooking.api.Controllers;
     {
         [HttpGet]
 
-        public async Task<ActionResult<List<OwnerResponse>>> GetAllOwners(CancellationToken cancellationToken)
+        public async Task<ActionResult<List<OwnerResponse>>> GetAllOwners(CancellationToken ct)
         {
-            var owners = await service.GetAllAsync(cancellationToken);
+            var owners = await service.GetAllAsync(ct);
 
             if (owners is null || owners.Count is 0)
             {
@@ -22,9 +22,9 @@ namespace VetBooking.api.Controllers;
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<OwnerResponse?>> GetById(int id, CancellationToken cancellationToken)
+        public async Task<ActionResult<OwnerDetailReponse?>> GetById(int id, CancellationToken ct)
         {
-            var owner = await service.GetByIdAsync(id, cancellationToken);
+            var owner = await service.GetByIdAsync(id, ct);
 
             if (owner is null)
             {
@@ -38,9 +38,9 @@ namespace VetBooking.api.Controllers;
 
         [HttpPost]
 
-        public async Task<ActionResult<OwnerResponse>> CreateOwner(CreateOwnerRequest request, CancellationToken cancellationToken)
+        public async Task<ActionResult<OwnerResponse>> CreateOwner(CreateOwnerRequest req, CancellationToken ct)
         {
-            var createdOwner = await service.CreateAsync(request, cancellationToken);
+            var createdOwner = await service.CreateAsync(req, ct);
 
             return CreatedAtAction(nameof(GetById), new { id = createdOwner.Id }, createdOwner);
 
@@ -48,16 +48,16 @@ namespace VetBooking.api.Controllers;
 
         [HttpDelete("{id}")]
 
-        public async Task<IActionResult> DeleteOwner(int id, CancellationToken cancellationToken)
+        public async Task<IActionResult> DeleteOwner(int id, CancellationToken ct)
         {
-            var owner = await service.GetByIdAsync(id, cancellationToken);
+            var owner = await service.GetByIdAsync(id, ct);
 
             if (owner is null)
             {
                 return NotFound("Owner Not Found.");
             }
 
-            var deleted = await service.DeleteAsync(id, cancellationToken);
+            var deleted = await service.DeleteAsync(id, ct);
 
             if (!deleted)
             {
@@ -70,16 +70,16 @@ namespace VetBooking.api.Controllers;
 
         [HttpPut("{id}")]
 
-        public async Task<IActionResult> UpdateOwner(int id, UpdateOwnerRequest request, CancellationToken cancellationToken)
+        public async Task<IActionResult> UpdateOwner(int id, UpdateOwnerRequest req, CancellationToken ct)
         {
-            var owner = await service.GetByIdAsync(id, cancellationToken);
+            var owner = await service.GetByIdAsync(id, ct);
 
             if (owner is null)
             {
                 return NotFound("Owner Not Found.");
             }
 
-            var updated = await service.UpdateAsync(id, request, cancellationToken);
+            var updated = await service.UpdateAsync(id, req, ct);
 
             if (!updated)
             {

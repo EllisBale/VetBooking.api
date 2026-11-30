@@ -11,10 +11,6 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
     public async Task<List<AppointmentDetailResponse>> GetAllAsync(CancellationToken ct)
     {
         return await context.Appointments
-            .Include(a => a.Pet)
-            .Include(a => a.Vet)
-            .Include(a => a.Owner)
-            .Include(a => a.AppointmentType)
             .Select(app => new AppointmentDetailResponse
             {
                 Id = app.Id,

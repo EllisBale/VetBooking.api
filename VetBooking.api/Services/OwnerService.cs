@@ -7,7 +7,7 @@ namespace VetBooking.api.Services;
 
 public class OwnerService(AppDbContext context) : IOwnerService
 {
-    public async Task<List<OwnerResponse>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<List<OwnerResponse>> GetAllAsync(CancellationToken ct)
        => await context.Owners
              .Select(owner => new OwnerResponse
              {
@@ -17,48 +17,76 @@ public class OwnerService(AppDbContext context) : IOwnerService
                  Address = owner.Address,
                  PhoneNumber = owner.PhoneNumber,
                  IsActive = owner.IsActive,
-
                  PetCount = owner.Pets.Count
 
              })
-            .ToListAsync(cancellationToken);
+            .ToListAsync(ct);
 
-    public async Task<OwnerResponse?> GetByIdAsync(int id, CancellationToken cancellationToken)
+
+    public async Task<OwnerDetailReponse?> GetByIdAsync(int id, CancellationToken ct)
         => await context.Owners
             .Where(owner => owner.Id == id)
-            .Select(owner => new OwnerResponse
+            .Select(owner => new OwnerDetailReponse
             {
                 Id = owner.Id,
                 Name = owner.Name,
                 Email = owner.Email,
                 Address = owner.Address,
                 PhoneNumber = owner.PhoneNumber,
-                IsActive = owner.IsActive
+                IsActive = owner.IsActive,
+                PetCount = owner.Pets.Count,
 
-            }).FirstOrDefaultAsync(cancellationToken);
+                Pets = owner.Pets.Select(p => new PetSummaryResponse
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Species = p.Species,
+                    Breed = p.Breed,
+                    DateOfBirth = p.DateOfBirth,
+                    IsDeceased = p.IsDeceased
+
+                }).ToList(),
+
+                Appointments = owner.Appointments.Select(a => new AppointmentSummaryResponse
+                {
+                    Id = a.Id,
+                    StartUtc = a.StartUtc,
+                    EndUtc = a.EndUtc,
+                    Status = a.Status,
+                    AppointmentTypeName = a.AppointmentType.Name,
+                    PetName = a.Pet.Name,
+                    OwnerName = owner.Name,
+                    VetName = a.Vet.Name,
+                    ExamRoom = a.ExamRoom
+
+                }).ToList()
 
 
-    public async Task<OwnerResponse> CreateAsync(CreateOwnerRequest request, CancellationToken cancellationToken)
+            }).FirstOrDefaultAsync(ct);
+
+
+
+    public async Task<OwnerResponse> CreateAsync(CreateOwnerRequest req, CancellationToken ct)
     {
-        if (await context.Owners.AnyAsync(o => o.Email == request.Email, cancellationToken))
+        if (await context.Owners.AnyAsync(o => o.Email == req.Email, ct))
         {
-            throw new ArgumentException($"An owner with the email {request.Email} already exists.");
+            throw new ArgumentException($"An owner with the email {req.Email} already exists.");
         }
 
         var owner = new Owner
         {
-            Name = request.Name,
-            Email = request.Email,
-            Address = request.Address,
-            PhoneNumber = request.PhoneNumber,
-            IsActive = request.IsActive
+            Name = req.Name,
+            Email = req.Email,
+            Address = req.Address,
+            PhoneNumber = req.PhoneNumber,
+            IsActive = req.IsActive
         };
 
 
         try
         {
             context.Owners.Add(owner);
-            await context.SaveChangesAsync(cancellationToken);
+            await context.SaveChangesAsync(ct);
         }
 
         catch (DbUpdateException ex)
@@ -78,9 +106,9 @@ public class OwnerService(AppDbContext context) : IOwnerService
     }
 
 
-    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
     {
-        var owner = await context.Owners.FindAsync([id], cancellationToken);
+        var owner = await context.Owners.FindAsync([id], ct);
 
         if (owner is null) {
 
@@ -91,7 +119,7 @@ public class OwnerService(AppDbContext context) : IOwnerService
         try
         {
             context.Owners.Remove(owner);
-            await context.SaveChangesAsync(cancellationToken);
+            await context.SaveChangesAsync(ct);
         }
 
         catch (DbUpdateException ex)
@@ -103,29 +131,29 @@ public class OwnerService(AppDbContext context) : IOwnerService
     }
 
 
-    public async Task<bool> UpdateAsync(int id, UpdateOwnerRequest request, CancellationToken cancellationToken)
+    public async Task<bool> UpdateAsync(int id, UpdateOwnerRequest req, CancellationToken ct)
     {
-        var owner = await context.Owners.FindAsync([id], cancellationToken);
+        var owner = await context.Owners.FindAsync([id], ct);
 
         if (owner is null)
         {
             return false;
         }
 
-        if (await context.Owners.AnyAsync(o => o.Email == request.Email && o.Id != id, cancellationToken))
+        if (await context.Owners.AnyAsync(o => o.Email == req.Email && o.Id != id, ct))
         {
-            throw new ArgumentException($"An owner with the email {request.Email} already exists.");
+            throw new ArgumentException($"An owner with the email {req.Email} already exists.");
         }
 
-        owner.Name = request.Name;
-        owner.Email = request.Email;
-        owner.Address = request.Address;
-        owner.PhoneNumber = request.PhoneNumber;
-        owner.IsActive = request.IsActive;
+        owner.Name = req.Name;
+        owner.Email = req.Email;
+        owner.Address = req.Address;
+        owner.PhoneNumber = req.PhoneNumber;
+        owner.IsActive = req.IsActive;
 
         try
         {
-           await context.SaveChangesAsync(cancellationToken);
+           await context.SaveChangesAsync(ct);
         }
 
         catch (DbUpdateException ex)
