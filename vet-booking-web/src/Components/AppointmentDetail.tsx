@@ -69,7 +69,7 @@ export default function AppointmentDetail() {
                 {/* Patient & Owner */}
                 <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Patient & Owner</h3>
-                    <p>  Owner: <Link to={`/owner/${appointment.ownerId}`} className="text-slate-100 dark:text-slate-900 hover:text-[#7850e6] hover:underline hover:decoration-[#7850e6] font-medium">
+                    <p>  Owner: <Link to={`/owners/${appointment.ownerId}`} className="text-slate-100 dark:text-slate-900 hover:text-[#7850e6] hover:underline hover:decoration-[#7850e6] font-medium">
                             {appointment.ownerName}
                         </Link>
                     </p>

@@ -89,3 +89,9 @@ export interface AppointmentDetailResponse {
     ownerEmail: string;
 
 }
+
+
+
+export interface OwnerDetailReponse {
+    
+}

@@ -3,6 +3,7 @@ import type { OwnerResponse } from "../types";
 import SeachBar from "./Searchbar";
 import ContentCard from "./ContentCard";
 import { getJson } from "../api";
+import { Link } from "react-router-dom";
 
 
 
@@ -120,9 +121,9 @@ export default function OwnerList() {
                                                     <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded cursor-pointer">
                                                         Edit
                                                     </button>
-                                                    <button className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded cursor-pointer">
+                                                    <Link to={`/owners/${owner.id}`} className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded cursor-pointer">
                                                         View Profile
-                                                    </button>
+                                                    </Link>
                                                 </div>
                                             }
                                         />

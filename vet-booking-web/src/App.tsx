@@ -5,6 +5,7 @@ import Owner from "./pages/Owner";
 import Pet from "./pages/Pet";
 import AppointmentsCalendar from "./pages/AppointmentsCalendar";
 import AppointmentDetail from "./components/AppointmentDetail";
+import OwnerDetails from "./pages/OwnerDetails";
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/vets" element={<Vet />}></Route>
           <Route path="/owners" element={<Owner />}></Route>
+          <Route path="/owners/:id" element={<OwnerDetails />}></Route>
           <Route path="/pets" element={<Pet />}></Route>
           <Route path="/appointments" element={<AppointmentsCalendar />}></Route>
           <Route  path="/appointments/:id" element={<AppointmentDetail />}></Route>

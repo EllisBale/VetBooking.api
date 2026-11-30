@@ -80,7 +80,7 @@ public class OwnerService(AppDbContext context) : IOwnerService
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)
     {
-        var owner = await context.Owners.FindAsync(id, cancellationToken);
+        var owner = await context.Owners.FindAsync([id], cancellationToken);
 
         if (owner is null) {
 
@@ -105,7 +105,7 @@ public class OwnerService(AppDbContext context) : IOwnerService
 
     public async Task<bool> UpdateAsync(int id, UpdateOwnerRequest request, CancellationToken cancellationToken)
     {
-        var owner = await context.Owners.FindAsync(id, cancellationToken);
+        var owner = await context.Owners.FindAsync([id], cancellationToken);
 
         if (owner is null)
         {
