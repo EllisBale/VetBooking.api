@@ -35,7 +35,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 StartTime = new TimeOnly(9, 0),
                 EndTime = new TimeOnly(17, 0)
             },
-
             new WorkingHours
             {
                 Id = 2,
@@ -70,13 +69,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Owner>()
             .HasIndex(o => o.PhoneNumber);
 
-
-
         modelBuilder.Entity<Appointment>()
         .HasOne(a => a.Owner)
-        .WithMany()
+        .WithMany(o => o.Appointments)
         .HasForeignKey(a => a.OwnerId)
         .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Pet>()
+            .HasOne(p => p.Owner)
+            .WithMany(p => p.Pets)
+            .HasForeignKey(p => p.OwnerId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<Appointment>()
             .HasOne(a => a.Pet)

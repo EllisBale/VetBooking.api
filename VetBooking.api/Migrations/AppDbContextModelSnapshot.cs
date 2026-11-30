@@ -343,7 +343,7 @@ namespace VetBooking.api.Migrations
                         .IsRequired();
 
                     b.HasOne("VetBooking.api.Models.Owner", "Owner")
-                        .WithMany()
+                        .WithMany("Appointments")
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -413,6 +413,8 @@ namespace VetBooking.api.Migrations
 
             modelBuilder.Entity("VetBooking.api.Models.Owner", b =>
                 {
+                    b.Navigation("Appointments");
+
                     b.Navigation("Pets");
                 });
 

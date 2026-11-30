@@ -10,4 +10,6 @@
 
         public bool IsActive { get; set; } = true;
         public List<Pet> Pets { get; set; } = new();
+
+        public List<Appointment> Appointments { get; set; } = new();
     }
