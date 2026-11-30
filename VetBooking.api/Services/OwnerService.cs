@@ -36,28 +36,20 @@ public class OwnerService(AppDbContext context) : IOwnerService
                 IsActive = owner.IsActive,
                 PetCount = owner.Pets.Count,
 
-                Pets = owner.Pets.Select(p => new PetSummaryResponse
+                Pets = owner.Pets.Select(p => new OwnerPetSummary
                 {
                     Id = p.Id,
                     Name = p.Name,
-                    Species = p.Species,
-                    Breed = p.Breed,
-                    DateOfBirth = p.DateOfBirth,
-                    IsDeceased = p.IsDeceased
-
+                    Breed = p.Breed
+                   
                 }).ToList(),
 
-                Appointments = owner.Appointments.Select(a => new AppointmentSummaryResponse
+                Appointments = owner.Appointments.Select(a => new OwnerAppointmentSummary
                 {
                     Id = a.Id,
                     StartUtc = a.StartUtc,
-                    EndUtc = a.EndUtc,
-                    Status = a.Status,
-                    AppointmentTypeName = a.AppointmentType.Name,
                     PetName = a.Pet.Name,
-                    OwnerName = owner.Name,
-                    VetName = a.Vet.Name,
-                    ExamRoom = a.ExamRoom
+                    AppointmentTypeName = a.AppointmentType.Name
 
                 }).ToList()
 

@@ -17,9 +17,9 @@ namespace VetBooking.api.Dtos;
 
         public int PetCount { get; set; }
 
-        public List<PetSummaryResponse> Pets { get; set; } = new();
+        public List<OwnerPetSummary> Pets { get; set; } = new();
 
-        public List<AppointmentSummaryResponse> Appointments { get; set; } = new();
+        public List<OwnerAppointmentSummary> Appointments { get; set; } = new();
 
     }
 

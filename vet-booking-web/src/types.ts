@@ -93,5 +93,24 @@ export interface AppointmentDetailResponse {
 
 
 export interface OwnerDetailReponse {
-    
+    id: number;
+    name: string;
+    email: string;
+    address: string;
+    phoneNumber: string;
+    isActive: boolean;
+    petCount: string;
+
+    pets: {
+        id: number;
+        name: string;
+        breed: string;
+    }
+
+    appointments: {
+        id: number;
+        startUtc: string;
+        petName: string;
+        appointmentTypeName: string;
+    }
 }
