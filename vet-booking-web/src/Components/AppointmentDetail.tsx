@@ -45,7 +45,7 @@ export default function AppointmentDetail() {
                         onClick={() => navigate(-1)}
                         className="px-4 py-2 bg-slate-200 text-white dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg font-semibold transition"
                     >
-                        ← Back to Calendar
+                        ← Back
                     </button>
                     <h1 className="text-2xl font-bold">Appointment #{appointment.id}</h1>
                     <span className="px-3 py-1 bg-[#625b71] text-white rounded-full text-sm font-semibold capitalize">

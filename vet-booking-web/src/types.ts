@@ -105,12 +105,12 @@ export interface OwnerDetailReponse {
         id: number;
         name: string;
         breed: string;
-    }
+    }[];
 
     appointments: {
         id: number;
         startUtc: string;
         petName: string;
         appointmentTypeName: string;
-    }
+    }[];
 }
