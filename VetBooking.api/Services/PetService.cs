@@ -17,7 +17,7 @@ namespace VetBooking.api.Services;
                         Breed = pet.Breed,
                         DateOfBirth = pet.DateOfBirth,
                         IsDeceased = pet.IsDeceased,
-                        OwnerId = pet.OwnerId,
+                        OwnerId = pet.OwnerId ?? 0,
                         OwnerName = pet.Owner !=  null ? pet.Owner.Name : "No Owner"
                     })
                     .ToListAsync(ct);
@@ -35,7 +35,7 @@ namespace VetBooking.api.Services;
                         DateOfBirth = pet.DateOfBirth,
                         IsDeceased = pet.IsDeceased,
                         DeceasedDate = pet.DeceasedDate,
-                        OwnerId = pet.OwnerId,
+                        OwnerId = pet.OwnerId ?? 0,
 
                         Owner = pet.Owner != null ? new OwnerResponse
                         {
@@ -90,7 +90,7 @@ namespace VetBooking.api.Services;
                 DateOfBirth = pet.DateOfBirth,
                 IsDeceased = pet.IsDeceased,
                 DeceasedDate = pet.DeceasedDate,
-                OwnerId = pet.OwnerId,
+                OwnerId = pet.OwnerId ?? 0,
 
                 Owner = pet.Owner != null ? new OwnerResponse
                 {

@@ -180,8 +180,14 @@ namespace VetBooking.api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Allergies")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Breed")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ColorAndMarkings")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateOnly>("DateOfBirth")
@@ -190,21 +196,49 @@ namespace VetBooking.api.Migrations
                     b.Property<DateTime?>("DeceasedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Gender")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HandlingNotes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("InsuranceProvider")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsDeceased")
                         .HasColumnType("bit");
+
+                    b.Property<bool>("IsNeutered")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MedicalNotes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MicrochipNumber")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("OwnerId")
+                    b.Property<int?>("OwnerId")
                         .HasColumnType("int");
+
+                    b.Property<string>("PolicyNumber")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Species")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<double?>("WeightKg")
+                        .HasColumnType("float");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("MicrochipNumber")
+                        .IsUnique()
+                        .HasFilter("[MicrochipNumber] IS NOT NULL");
 
                     b.HasIndex("OwnerId");
 
@@ -378,8 +412,7 @@ namespace VetBooking.api.Migrations
                     b.HasOne("VetBooking.api.Models.Owner", "Owner")
                         .WithMany("Pets")
                         .HasForeignKey("OwnerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Owner");
                 });

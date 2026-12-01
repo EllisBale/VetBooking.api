@@ -81,6 +81,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .HasForeignKey(p => p.OwnerId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<Pet>()
+            .HasIndex(p => p.MicrochipNumber)
+            .IsUnique()
+            .HasFilter("[MicrochipNumber] IS NOT NULL");
+
         modelBuilder.Entity<Appointment>()
             .HasOne(a => a.Pet)
             .WithMany()

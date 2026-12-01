@@ -32,14 +32,16 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
                     Price = app.AppointmentType.Price
                 },
 
-                Pet = new PetDetailsResponse 
+                Pet = new PetResponse 
                 {
                     Id = app.Pet.Id,
                     Name = app.Pet.Name,
                     Species = app.Pet.Species,
                     Breed = app.Pet.Breed,
                     DateOfBirth = app.Pet.DateOfBirth,
-                    OwnerId = app.Pet.OwnerId
+                    OwnerId = app.OwnerId,
+                    OwnerName = app.Owner.Name
+
                 },
 
                 Vet = new VetResponse
@@ -110,14 +112,14 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
                 Price = app.AppointmentType.Price
             },
 
-            Pet = new PetDetailsResponse
+            Pet = new PetResponse
             {
                 Id = app.Pet.Id,
                 Name = app.Pet.Name,
                 Species = app.Pet.Species,
                 Breed = app.Pet.Breed,
                 DateOfBirth = app.Pet.DateOfBirth,
-                OwnerId = app.Pet.OwnerId
+                OwnerId = app.OwnerId
             },
             Vet = new VetResponse
             {
@@ -195,7 +197,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
                 VetId = req.VetId ?? 0,
                 AppointmentTypeId = req.AppointmentTypeId ?? 0,
                 ExamRoom = req.ExamRoom,
-                OwnerId = pet.OwnerId,
+                OwnerId = pet.OwnerId ?? 0,
             };
 
 
