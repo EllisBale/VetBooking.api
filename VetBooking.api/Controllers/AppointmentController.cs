@@ -9,7 +9,7 @@ namespace VetBooking.api.Controllers;
 public class AppointmentController(IAppointmentService service) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<AppointmentDetailResponse>>> GetAllAppointments(CancellationToken ct)
+    public async Task<ActionResult<List<AppointmentDetailsResponse>>> GetAllAppointments(CancellationToken ct)
     {
         var app = await service.GetAllAsync(ct);
 
@@ -34,7 +34,7 @@ public class AppointmentController(IAppointmentService service) : ControllerBase
 
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<AppointmentDetailResponse?>> GetAppointmentById(int id, CancellationToken ct)
+    public async Task<ActionResult<AppointmentDetailsResponse?>> GetAppointmentById(int id, CancellationToken ct)
     {
         var app = await service.GetByIdAsync(id, ct);
 
@@ -48,7 +48,7 @@ public class AppointmentController(IAppointmentService service) : ControllerBase
 
     [HttpPost]
 
-    public async Task<ActionResult<AppointmentDetailResponse?>> CreateAppointment([FromBody] CreateAppointmentRequest req, CancellationToken ct)
+    public async Task<ActionResult<AppointmentDetailsResponse?>> CreateAppointment([FromBody] CreateAppointmentRequest req, CancellationToken ct)
     {
 
         if (req is null)

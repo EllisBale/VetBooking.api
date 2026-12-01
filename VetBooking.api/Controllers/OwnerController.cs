@@ -22,7 +22,7 @@ namespace VetBooking.api.Controllers;
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<OwnerDetailReponse?>> GetById(int id, CancellationToken ct)
+        public async Task<ActionResult<OwnerDetailsReponse?>> GetById(int id, CancellationToken ct)
         {
             var owner = await service.GetByIdAsync(id, ct);
 

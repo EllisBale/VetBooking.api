@@ -10,9 +10,9 @@ namespace VetBooking.api.Controllers;
 public class PetController(IPetService service) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<PetResponse>>> GetAllPets(CancellationToken cancellationToken)
+    public async Task<ActionResult<List<PetResponse>>> GetAllPets(CancellationToken ct)
     {
-        var pets = await service.GetAllAsync(cancellationToken);
+        var pets = await service.GetAllAsync(ct);
 
         if (pets is null || pets.Count is 0)
         {
@@ -23,7 +23,7 @@ public class PetController(IPetService service) : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<PetResponse?>> GetById(int id, CancellationToken cancellationToken)
+    public async Task<ActionResult<PetDetailsResponse?>> GetById(int id, CancellationToken cancellationToken)
     {
         var pet = await service.GetByIdAsync(id, cancellationToken);
 
@@ -39,7 +39,7 @@ public class PetController(IPetService service) : ControllerBase
 
     [HttpPost]
 
-    public async Task<ActionResult<PetResponse>> CreatePet(CreatePetRequest request, CancellationToken cancellationToken)
+    public async Task<ActionResult<PetDetailsResponse>> CreatePet(CreatePetRequest request, CancellationToken cancellationToken)
     {
         var createdPet = await service.CreateAsync(request, cancellationToken);
 

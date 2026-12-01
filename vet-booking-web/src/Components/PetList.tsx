@@ -70,7 +70,7 @@ export default function PetList() {
                         <ContentCard
                             key={pet.id}
                             title={pet.name}
-                            subtitle={`Owner: ${pet.owner.name}`}
+                            subtitle={`Owner: ${pet.ownerName}`}
                             actions={
                                 <div>
                                     <div className="flex items-center">

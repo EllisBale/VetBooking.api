@@ -8,10 +8,10 @@ namespace VetBooking.api.Services;
 public class AppointmentService(AppDbContext context) : IAppointmentService
 {
 
-    public async Task<List<AppointmentDetailResponse>> GetAllAsync(CancellationToken ct)
+    public async Task<List<AppointmentDetailsResponse>> GetAllAsync(CancellationToken ct)
     {
         return await context.Appointments
-            .Select(app => new AppointmentDetailResponse
+            .Select(app => new AppointmentDetailsResponse
             {
                 Id = app.Id,
                 StartUtc = app.StartUtc,
@@ -32,7 +32,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
                     Price = app.AppointmentType.Price
                 },
 
-                Pet = new PetResponse 
+                Pet = new PetDetailsResponse 
                 {
                     Id = app.Pet.Id,
                     Name = app.Pet.Name,
@@ -75,7 +75,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
 
 
 
-    public async Task<AppointmentDetailResponse?> GetByIdAsync(int id, CancellationToken ct)
+    public async Task<AppointmentDetailsResponse?> GetByIdAsync(int id, CancellationToken ct)
     {
         var app = await context.Appointments
             .Include(a => a.Pet)
@@ -89,7 +89,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
             return null;
         }
 
-        return new AppointmentDetailResponse
+        return new AppointmentDetailsResponse
         {
             Id = app.Id,
             StartUtc = app.StartUtc,
@@ -110,7 +110,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
                 Price = app.AppointmentType.Price
             },
 
-            Pet = new PetResponse
+            Pet = new PetDetailsResponse
             {
                 Id = app.Pet.Id,
                 Name = app.Pet.Name,
@@ -137,7 +137,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
         }
         
 
-    public async Task<AppointmentDetailResponse?> CreateAsync(CreateAppointmentRequest req, CancellationToken ct)
+    public async Task<AppointmentDetailsResponse?> CreateAsync(CreateAppointmentRequest req, CancellationToken ct)
     {
 
         await using var transaction = await context.Database.BeginTransactionAsync(ct);

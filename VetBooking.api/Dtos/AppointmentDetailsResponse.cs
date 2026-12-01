@@ -2,7 +2,7 @@
 
 namespace VetBooking.api.Dtos;
 
-    public class AppointmentDetailResponse
+    public class AppointmentDetailsResponse
     {
         public int Id { get; set; }
         public DateTime StartUtc { get; set; }
@@ -12,7 +12,7 @@ namespace VetBooking.api.Dtos;
         public string? ExamRoom { get; set; }
 
         public AppointmentTypeResponse AppointmentType { get; set; } = null!;
-        public PetResponse Pet { get; set; } = null!;
+        public PetDetailsResponse Pet { get; set; } = null!;
         public VetResponse Vet { get; set; } = null!;
 
         public int OwnerId { get; set; }

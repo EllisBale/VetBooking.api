@@ -4,13 +4,13 @@ namespace VetBooking.api.Services;
 
     public interface IAppointmentService
     {
-        Task<List<AppointmentDetailResponse>> GetAllAsync(CancellationToken cancellationToken);
+        Task<List<AppointmentDetailsResponse>> GetAllAsync(CancellationToken cancellationToken);
 
         Task<List<AppointmentSummaryResponse>> GetCalendarAsync(DateTime startUtc, DateTime endUtc, CancellationToken ct);
 
-        Task<AppointmentDetailResponse?> GetByIdAsync(int id, CancellationToken cancellationToken);
+        Task<AppointmentDetailsResponse?> GetByIdAsync(int id, CancellationToken cancellationToken);
 
-        Task<AppointmentDetailResponse?> CreateAsync(CreateAppointmentRequest request, CancellationToken cancellationToken);
+        Task<AppointmentDetailsResponse?> CreateAsync(CreateAppointmentRequest request, CancellationToken cancellationToken);
 
         Task<bool> HasAppointmentOverlapAsync(int vetId, int petId, DateTime requestedStart, DateTime requestedEnd);
 

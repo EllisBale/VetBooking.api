@@ -4,14 +4,14 @@ namespace VetBooking.api.Services;
 
     public interface IPetService
     {
-        Task<List<PetResponse>> GetAllAsync(CancellationToken cancellationToken);
+        Task<List<PetResponse>> GetAllAsync(CancellationToken ct);
 
-        Task<PetResponse?> GetByIdAsync(int id, CancellationToken cancellationToken);
+        Task<PetDetailsResponse?> GetByIdAsync(int id, CancellationToken ct);
 
-        Task<PetResponse?> CreateAsync(CreatePetRequest request, CancellationToken cancellationToken);
+        Task<PetDetailsResponse?> CreateAsync(CreatePetRequest req, CancellationToken ct);
 
-        Task<bool> DeleteAsync(int id, CancellationToken cancellationToken);
+        Task<bool> DeleteAsync(int id, CancellationToken ct);
 
-        Task<bool> UpdateAsync(int id, UpdatePetRequest request, CancellationToken cancellationToken);
+        Task<bool> UpdateAsync(int id, UpdatePetRequest req, CancellationToken ct);
     }
 

@@ -1,7 +1,7 @@
 ﻿
 namespace VetBooking.api.Dtos;
 
-    public class OwnerDetailReponse
+    public class OwnerDetailsReponse
     {
         public int Id { get; set; }
 

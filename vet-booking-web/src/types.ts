@@ -24,8 +24,8 @@ export interface PetResponse {
     breed: string;
     dateOfBirth: string;
     isDeceased: boolean;
-    deceasedDate: string;
-    owner: OwnerResponse;
+    ownerId: number;
+    ownerName: string;
 }
 
 

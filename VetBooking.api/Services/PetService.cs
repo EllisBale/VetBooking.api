@@ -7,7 +7,7 @@ namespace VetBooking.api.Services;
 
     public class PetService(AppDbContext context) : IPetService
     {
-        public async Task<List<PetResponse>> GetAllAsync(CancellationToken cancellationToken)
+        public async Task<List<PetResponse>> GetAllAsync(CancellationToken ct)
             => await context.Pets
                     .Select(pet => new PetResponse
                     {
@@ -17,25 +17,16 @@ namespace VetBooking.api.Services;
                         Breed = pet.Breed,
                         DateOfBirth = pet.DateOfBirth,
                         IsDeceased = pet.IsDeceased,
-                        DeceasedDate = pet.DeceasedDate,
                         OwnerId = pet.OwnerId,
-
-                        Owner = pet.Owner != null ? new OwnerResponse
-                        {
-                            Id = pet.Owner.Id,
-                            Name = pet.Owner.Name,
-                            Email = pet.Owner.Email,
-                            Address = pet.Owner.Address,
-                            PhoneNumber = pet.Owner.PhoneNumber
-                        } : null
+                        OwnerName = pet.Owner !=  null ? pet.Owner.Name : "No Owner"
                     })
-                    .ToListAsync(cancellationToken);
+                    .ToListAsync(ct);
 
 
-        public async Task<PetResponse?> GetByIdAsync(int id, CancellationToken cancellationToken)
+        public async Task<PetDetailsResponse?> GetByIdAsync(int id, CancellationToken cancellationToken)
             => await context.Pets
                     .Where(pet => pet.Id == id)
-                    .Select(pet => new PetResponse
+                    .Select(pet => new PetDetailsResponse
                     {
                         Id = pet.Id,
                         Name = pet.Name,
@@ -58,7 +49,7 @@ namespace VetBooking.api.Services;
                     .FirstOrDefaultAsync(cancellationToken);
 
 
-        public async Task<PetResponse?> CreateAsync(CreatePetRequest request, CancellationToken cancellationToken)
+        public async Task<PetDetailsResponse?> CreateAsync(CreatePetRequest request, CancellationToken cancellationToken)
         {
 
             var ownerExists = await context.Owners.AnyAsync(owner => owner.Id == request.OwnerId, cancellationToken);
@@ -91,7 +82,7 @@ namespace VetBooking.api.Services;
             }
 
 
-            return new PetResponse
+            return new PetDetailsResponse
             {
                 Name = pet.Name,
                 Species = pet.Species,
