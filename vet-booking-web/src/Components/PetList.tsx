@@ -3,13 +3,14 @@ import { getJson } from "../api";
 import type { PetResponse } from "../types";
 import SeachBar from "./Searchbar";
 import ContentCard from "./ContentCard";
+import Spinner from "./Spinner";
 
 export default function PetList() {
     const [pets, setPets] = useState<PetResponse[]>([]);
     const [error, setError] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     const [query, setQuery] = useState<string>("");
-
     const searchLower = query.toLowerCase().trim();
 
     const filterPets = query.trim() === ""
@@ -30,18 +31,26 @@ export default function PetList() {
             catch (e: any) {
                 setError(e.message || "Failed to load Pets.");
             }
+
+            finally {
+                setIsLoading(false);
+            }
         }
         fetchPets();
     }, []);
 
     if (error) return <div>Error: {error}</div>
 
+    if (isLoading) {
+        return <Spinner />
+    }
+
 
     return (
         <div>
             <div className="flex row justify-between mb-10">
                 <h2> Pets </h2>
-                <button className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded cursor-pointer">
+                <button className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
                     + Add New Pet
                 </button>
             </div>
@@ -85,7 +94,7 @@ export default function PetList() {
                                     <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded cursor-pointer">
                                         Edit
                                     </button>
-                                    <button className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded cursor-pointer">
+                                    <button className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
                                         View Profile
                                     </button>
                                 </div>

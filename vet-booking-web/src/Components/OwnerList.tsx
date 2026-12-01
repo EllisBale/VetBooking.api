@@ -4,12 +4,14 @@ import SeachBar from "./Searchbar";
 import ContentCard from "./ContentCard";
 import { getJson } from "../api";
 import { Link } from "react-router-dom";
+import Spinner from "./Spinner";
 
 
 
 export default function OwnerList() {
     const [owners, setOwners] = useState<OwnerResponse[]>([]);
     const [error, setError] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     const [query, setQuery] = useState<string>("");
 
@@ -33,18 +35,24 @@ export default function OwnerList() {
                 catch (e: any) {
                     setError(e.message || "Failed to load Owners.");
                 }
+                finally {
+                    setIsLoading(false);
+                }
             }
             fetchOwners();
         }, []);
 
         if (error) return <div>Error: {error}</div> 
+        if (isLoading) {
+            return <Spinner />
+        }
 
 
         return (
              <div>
                         <div className="flex row justify-between mb-10">
                             <h2> Owners </h2>
-                            <button className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded cursor-pointer">
+                            <button className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
                                + Add New Owner
                             </button>
                         </div>
@@ -118,10 +126,10 @@ export default function OwnerList() {
                                             }
                                             children={
                                                 <div className="flex justify-center gap-5">
-                                                    <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded cursor-pointer">
+                                                    <button className="bg-slate-200 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded cursor-pointer">
                                                         Edit
                                                     </button>
-                                                    <Link to={`/owners/${owner.id}`} className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded cursor-pointer">
+                                                    <Link to={`/owners/${owner.id}`} className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
                                                         View Profile
                                                     </Link>
                                                 </div>

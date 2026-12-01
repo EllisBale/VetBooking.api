@@ -3,11 +3,12 @@ import { getJson } from "../api";
 import type { VetResponse } from "../types";
 import ContentCard from "./ContentCard";
 import SeachBar from "./Searchbar";
-
+import Spinner from "./Spinner";
 
 export default function VetList() {
     const [vets, setvets] = useState<VetResponse[]>([]);
     const [error, setError] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     const [query, setQuery] = useState<string>("");
 
@@ -30,6 +31,10 @@ export default function VetList() {
             catch (e: any) {
                 setError(e.message || "Failed to load Vets.");
             }
+
+            finally {
+                setIsLoading(false);
+            }
         }
 
         fetchVets();
@@ -37,12 +42,17 @@ export default function VetList() {
 
 
     if (error) return <div>Error: {error}</div> 
+
+    if (isLoading) {
+        return <Spinner />
+    }
+    
     
     return (
         <div>
             <div className="flex row justify-between mb-10">
                 <h2> Veterinarians </h2>
-                <button className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded cursor-pointer">
+                <button className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
                    + Add New Vet
                 </button>
             </div>
@@ -67,7 +77,7 @@ export default function VetList() {
                                     <div>
                                     <div className="flex items-center gap-1.5">
                                         <span className="text-slate-700 font-medium">Status:</span>
-                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-900">
+                                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent text-emerald-900">
                                         Active
                                         </span>
                                     </div>
@@ -110,7 +120,7 @@ export default function VetList() {
                                         <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded cursor-pointer">
                                             Edit
                                         </button>
-                                        <button className="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded cursor-pointer">
+                                        <button className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
                                             View Profile
                                         </button>
                                     </div>

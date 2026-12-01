@@ -1,6 +1,16 @@
 @import "tailwindcss";
 
 
+@theme {
+  --color-brand: #047857;
+  --color-brand-hover: #065f46;
+  --color-accent: #cff1e6;
+  --color-accent-secondary: #7850e6;
+
+  --color-background: #f8fafc;
+}
+
+
 body {
   background-color: black;
   color: aliceblue;

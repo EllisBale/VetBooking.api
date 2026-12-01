@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { getJson } from "../api";
 import type { AppointmentDetailResponse } from "../types";
+import Spinner from "./Spinner";
 
 
 
@@ -13,6 +14,7 @@ export default function AppointmentDetail() {
 
     const [appointment, setAppointment] = useState<AppointmentDetailResponse | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
 
 
@@ -27,6 +29,10 @@ export default function AppointmentDetail() {
             catch (e: any){
                 setError(e.message || "Failed to fetch appointment.");
             }
+
+            finally {
+                setIsLoading(false);
+            }
         }
         if (params.id) {
             fetchDetails();
@@ -35,7 +41,11 @@ export default function AppointmentDetail() {
 
 
     if (error) return <div className="text-center text-4xl">Error: {error}</div>
+     if (isLoading) {
+        return <Spinner />
+    }
     if (!appointment) return <div className="p-6">Appointment not found.</div>;
+
 
     return (
         <div>
@@ -43,12 +53,12 @@ export default function AppointmentDetail() {
             <div className="flex justify-between items-center border-b pb-4 dark:border-slate-800">
                     <button
                         onClick={() => navigate(-1)}
-                        className="px-4 py-2 bg-slate-200 text-white dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg font-semibold transition"
+                        className="px-4 py-2 bg-slate-200 text-white dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg font-semibold transition cursor-pointer"
                     >
                         ← Back
                     </button>
                     <h1 className="text-2xl font-bold">Appointment #{appointment.id}</h1>
-                    <span className="px-3 py-1 bg-[#625b71] text-white rounded-full text-sm font-semibold capitalize">
+                    <span className="px-3 py-1 bg-accent-secondary text-white rounded-full text-sm font-semibold capitalize">
                         {appointment.status}
                     </span>
                 </div>
@@ -69,11 +79,13 @@ export default function AppointmentDetail() {
                 {/* Patient & Owner */}
                 <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Patient & Owner</h3>
-                    <p>  Owner: <Link to={`/owners/${appointment.ownerId}`} className="text-slate-100 dark:text-slate-900 hover:text-[#7850e6] hover:underline hover:decoration-[#7850e6] font-medium">
+                    <p>  Owner: <Link to={`/owners/${appointment.ownerId}`} className="text-slate-100 dark:text-slate-900 hover:text-accent-secondary hover:underline hover:decoration-[#7850e6]">
                             {appointment.ownerName}
                         </Link>
                     </p>
-                    <p>Pet: <Link to={`/pets/${appointment.pet.id}`} className="text-slate-100 dark:text-slate-900 hover:text-[#7850e6] hover:underline hover:decoration-[#7850e6] font-medium">
+                    <p>Pet: <Link to={`/pets/${appointment.pet.id}`} className="text-slate-100 dark:text-slate-900 hover:text-accent-secondary  hover:underline hover:decoration-[#7850e6]">
+
+                    
                          {appointment.pet.name} 
                         </Link>
                     </p>
