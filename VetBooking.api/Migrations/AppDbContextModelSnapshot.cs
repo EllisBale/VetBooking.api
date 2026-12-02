@@ -187,7 +187,7 @@ namespace VetBooking.api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("ColorAndMarkings")
+                    b.Property<string>("ColourAndMarkings")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateOnly>("DateOfBirth")

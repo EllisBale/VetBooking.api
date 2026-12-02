@@ -23,9 +23,9 @@ public class PetController(IPetService service) : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<PetDetailsResponse?>> GetById(int id, CancellationToken cancellationToken)
+    public async Task<ActionResult<PetDetailsResponse?>> GetById(int id, CancellationToken ct)
     {
-        var pet = await service.GetByIdAsync(id, cancellationToken);
+        var pet = await service.GetByIdAsync(id, ct);
 
         if (pet is null)
         {
@@ -39,9 +39,9 @@ public class PetController(IPetService service) : ControllerBase
 
     [HttpPost]
 
-    public async Task<ActionResult<PetDetailsResponse>> CreatePet(CreatePetRequest request, CancellationToken cancellationToken)
+    public async Task<ActionResult<PetDetailsResponse>> CreatePet(CreatePetRequest req, CancellationToken ct)
     {
-        var createdPet = await service.CreateAsync(request, cancellationToken);
+        var createdPet = await service.CreateAsync(req, ct);
 
         if (createdPet is null)
         {
@@ -54,16 +54,16 @@ public class PetController(IPetService service) : ControllerBase
 
     [HttpDelete("{id}")]
 
-    public async Task<IActionResult> DeletePet(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeletePet(int id, CancellationToken ct)
     {
-        var pet = await service.GetByIdAsync(id, cancellationToken);
+        var pet = await service.GetByIdAsync(id, ct);
 
         if (pet is null)
         {
             return NotFound("Pet Not Found.");
         }
 
-        var deleted = await service.DeleteAsync(id, cancellationToken);
+        var deleted = await service.DeleteAsync(id, ct);
 
         if (!deleted)
         {
@@ -76,16 +76,16 @@ public class PetController(IPetService service) : ControllerBase
 
     [HttpPut("{id}")]
 
-    public async Task<IActionResult> UpdatePet(int id, UpdatePetRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> UpdatePet(int id, UpdatePetRequest req, CancellationToken ct)
     {
-        var pet = await service.GetByIdAsync(id, cancellationToken);
+        var pet = await service.GetByIdAsync(id, ct);
 
         if (pet is null)
         {
             return NotFound("Pet Not Found.");
         }
 
-        var updated = await service.UpdateAsync(id, request, cancellationToken);
+        var updated = await service.UpdateAsync(id, req, ct);
 
         if (!updated)
         {

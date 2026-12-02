@@ -5,7 +5,7 @@ namespace VetBooking.api.Services;
     {
         Task<List<OwnerResponse>> GetAllAsync(CancellationToken ct);
 
-        Task<OwnerDetailsReponse?> GetByIdAsync(int id, CancellationToken ct);
+        Task<OwnerDetailsResponse?> GetByIdAsync(int id, CancellationToken ct);
 
         Task<OwnerResponse> CreateAsync(CreateOwnerRequest req, CancellationToken ct);
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Runtime.Serialization;
 using VetBooking.api.Data;
 using VetBooking.api.Dtos;
 using VetBooking.api.Models;
@@ -142,7 +143,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
     public async Task<AppointmentDetailsResponse?> CreateAsync(CreateAppointmentRequest req, CancellationToken ct)
     {
 
-        await using var transaction = await context.Database.BeginTransactionAsync(ct);
+        await using var transaction = await context.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable, ct);
 
         try {
 

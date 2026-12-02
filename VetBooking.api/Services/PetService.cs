@@ -23,7 +23,7 @@ namespace VetBooking.api.Services;
                     .ToListAsync(ct);
 
 
-        public async Task<PetDetailsResponse?> GetByIdAsync(int id, CancellationToken cancellationToken)
+        public async Task<PetDetailsResponse?> GetByIdAsync(int id, CancellationToken ct)
             => await context.Pets
                     .Where(pet => pet.Id == id)
                     .Select(pet => new PetDetailsResponse
@@ -35,8 +35,17 @@ namespace VetBooking.api.Services;
                         DateOfBirth = pet.DateOfBirth,
                         IsDeceased = pet.IsDeceased,
                         DeceasedDate = pet.DeceasedDate,
+                        WeightKg = pet.WeightKg,
+                        Gender = pet.Gender,
+                        IsNeutered = pet.IsNeutered,
+                        ColourAndMarkings = pet.ColourAndMarkings,
+                        MicrochipNumber = pet.MicrochipNumber,
+                        Allergies = pet.Allergies,
+                        HandlingNotes = pet.HandlingNotes,
+                        MedicalNotes = pet.MedicalNotes,
+                        InsuranceProvider = pet.InsuranceProvider,
+                        PolicyNumber = pet.PolicyNumber,
                         OwnerId = pet.OwnerId ?? 0,
-
                         Owner = pet.Owner != null ? new OwnerResponse
                         {
                             Id = pet.Owner.Id,
@@ -44,15 +53,30 @@ namespace VetBooking.api.Services;
                             Email = pet.Owner.Email,
                             Address = pet.Owner.Address,
                             PhoneNumber = pet.Owner.PhoneNumber
-                        } : null
+                        } : null,
+
+                       Appointments = pet.Appointments
+                        .OrderByDescending(a => a.StartUtc)
+                        .Take(10)
+                        .Select(a => new PetAppointmentSummaryResponse
+                        {
+                           Id = a.Id,
+                           StartUtc = a.StartUtc,
+                           Status = a.Status,
+                           AppointmentTypeName = a.AppointmentType.Name,
+                           VetName = a.Vet.Name
+                        }).ToList()
+
+
+
                     })
-                    .FirstOrDefaultAsync(cancellationToken);
+                    .FirstOrDefaultAsync(ct);
 
 
-        public async Task<PetDetailsResponse?> CreateAsync(CreatePetRequest request, CancellationToken cancellationToken)
+        public async Task<PetDetailsResponse?> CreateAsync(CreatePetRequest req, CancellationToken ct)
         {
 
-            var ownerExists = await context.Owners.AnyAsync(owner => owner.Id == request.OwnerId, cancellationToken);
+            var ownerExists = await context.Owners.AnyAsync(owner => owner.Id == req.OwnerId, ct);
 
             if (!ownerExists)
             {
@@ -61,19 +85,29 @@ namespace VetBooking.api.Services;
 
             var pet = new Pet
             {
-                Name = request.Name,
-                Species = request.Species,
-                Breed = request.Breed,
-                DateOfBirth = request.DateOfBirth,
-                IsDeceased = request.IsDeceased,
-                DeceasedDate = request.DeceasedDate,
-                OwnerId = request.OwnerId ?? 0
+                Name = req.Name,
+                Species = req.Species,
+                Breed = req.Breed,
+                DateOfBirth = req.DateOfBirth,
+                IsDeceased = req.IsDeceased,
+                DeceasedDate = req.DeceasedDate,
+                WeightKg = req.WeightKg,
+                Gender = req.Gender,
+                IsNeutered = req.IsNeutered,
+                ColourAndMarkings = req.ColourAndMarkings,
+                MicrochipNumber = req.MicrochipNumber,
+                Allergies = req.Allergies,
+                HandlingNotes = req.HandlingNotes,
+                MedicalNotes = req.MedicalNotes,
+                InsuranceProvider = req.InsuranceProvider,
+                PolicyNumber = req.PolicyNumber,
+                OwnerId = req.OwnerId ?? 0
             };
 
             try
             {
                 context.Pets.Add(pet);
-                await context.SaveChangesAsync(cancellationToken);
+                await context.SaveChangesAsync(ct);
             }
 
             catch (DbUpdateException ex)
@@ -90,6 +124,16 @@ namespace VetBooking.api.Services;
                 DateOfBirth = pet.DateOfBirth,
                 IsDeceased = pet.IsDeceased,
                 DeceasedDate = pet.DeceasedDate,
+                WeightKg = pet.WeightKg,
+                Gender = pet.Gender,
+                IsNeutered = pet.IsNeutered,
+                ColourAndMarkings = pet.ColourAndMarkings,
+                MicrochipNumber = pet.MicrochipNumber,
+                Allergies = pet.Allergies,
+                HandlingNotes = pet.HandlingNotes,
+                MedicalNotes = pet.MedicalNotes,
+                InsuranceProvider = pet.InsuranceProvider,
+                PolicyNumber = pet.PolicyNumber,
                 OwnerId = pet.OwnerId ?? 0,
 
                 Owner = pet.Owner != null ? new OwnerResponse
@@ -104,9 +148,9 @@ namespace VetBooking.api.Services;
         }
 
 
-       public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)
+       public async Task<bool> DeleteAsync(int id, CancellationToken ct)
        {
-            var pet = await context.Pets.FindAsync([id], cancellationToken);
+            var pet = await context.Pets.FindAsync([id], ct);
 
             if (pet is null)
             {
@@ -116,7 +160,7 @@ namespace VetBooking.api.Services;
             try
             {
                 context.Pets.Remove(pet);
-                await context.SaveChangesAsync(cancellationToken);
+                await context.SaveChangesAsync(ct);
             }
             
             catch (DbUpdateException ex)
@@ -128,25 +172,38 @@ namespace VetBooking.api.Services;
        }
 
 
-        public async Task<bool> UpdateAsync(int id, UpdatePetRequest request, CancellationToken cancellationToken)
+        public async Task<bool> UpdateAsync(int id, UpdatePetRequest req, CancellationToken ct)
         {
-            var pet = await context.Pets.FindAsync([id], cancellationToken);
-            var ownerExists = await context.Owners.AnyAsync(owner => owner.Id == request.OwnerId, cancellationToken);
+            var pet = await context.Pets.FindAsync([id], ct);
+            var ownerExists = await context.Owners.AnyAsync(owner => owner.Id == req.OwnerId, ct);
 
             if (pet is null || !ownerExists)
             {
                return false;
             }
 
-            pet.Name = request.Name;
-            pet.Species = request.Species;
-            pet.Breed = request.Breed;
-            pet.DateOfBirth = request.DateOfBirth;
-            pet.OwnerId = request.OwnerId;
+            pet.Name = req.Name;
+            pet.Species = req.Species;
+            pet.Breed = req.Breed;
+            pet.DateOfBirth = req.DateOfBirth;
+            pet.IsDeceased = req.IsDeceased;
+            pet.DeceasedDate = req.DeceasedDate;
+            pet.WeightKg = req.WeightKg;
+            pet.Gender = req.Gender;
+            pet.IsNeutered = req.IsNeutered;
+            pet.ColourAndMarkings = req.ColourAndMarkings;
+            pet.MicrochipNumber = req.MicrochipNumber;
+            pet.Allergies = req.Allergies;
+            pet.HandlingNotes = req.HandlingNotes;
+            pet.MedicalNotes = req.MedicalNotes;
+            pet.InsuranceProvider = req.InsuranceProvider;
+            pet.PolicyNumber = req.PolicyNumber;
+            pet.OwnerId = req.OwnerId;
+            
 
             try
             {
-               await context.SaveChangesAsync(cancellationToken);
+               await context.SaveChangesAsync(ct);
             }
 
             catch (DbUpdateException ex)

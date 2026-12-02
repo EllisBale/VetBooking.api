@@ -12,7 +12,7 @@
         public double? WeightKg { get; set; }
         public string? Gender { get; set; }
         public bool IsNeutered { get; set; }
-        public string? ColorAndMarkings { get; set; }
+        public string? ColourAndMarkings { get; set; }
         public string? MicrochipNumber { get; set; }
         public string? Allergies { get; set; }
         public string? HandlingNotes { get; set; }

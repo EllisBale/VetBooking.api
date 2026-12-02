@@ -23,10 +23,10 @@ public class OwnerService(AppDbContext context) : IOwnerService
             .ToListAsync(ct);
 
 
-    public async Task<OwnerDetailsReponse?> GetByIdAsync(int id, CancellationToken ct)
+    public async Task<OwnerDetailsResponse?> GetByIdAsync(int id, CancellationToken ct)
         => await context.Owners
             .Where(owner => owner.Id == id)
-            .Select(owner => new OwnerDetailsReponse
+            .Select(owner => new OwnerDetailsResponse
             {
                 Id = owner.Id,
                 Name = owner.Name,
