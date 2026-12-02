@@ -88,7 +88,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
         modelBuilder.Entity<Appointment>()
             .HasOne(a => a.Pet)
-            .WithMany()
+            .WithMany(p => p.Appointments)
             .HasForeignKey(a => a.PetId)
             .OnDelete(DeleteBehavior.Restrict);
 

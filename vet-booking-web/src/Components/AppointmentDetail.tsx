@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { getJson } from "../api";
-import type { AppointmentDetailResponse } from "../types";
+import type { AppointmentDetailsResponse } from "../types";
 import Spinner from "./Spinner";
 
 
@@ -12,7 +12,7 @@ export default function AppointmentDetail() {
     const params = useParams<{ id: string }>();
     const navigate = useNavigate();
 
-    const [appointment, setAppointment] = useState<AppointmentDetailResponse | null>(null);
+    const [appointment, setAppointment] = useState<AppointmentDetailsResponse | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -21,7 +21,7 @@ export default function AppointmentDetail() {
     useEffect(() => {
         async function fetchDetails() {
             try {
-                const data = await getJson<AppointmentDetailResponse>(`/appointment/${params.id}`);
+                const data = await getJson<AppointmentDetailsResponse>(`/appointment/${params.id}`);
                 setAppointment(data);
                 console.log(data);
 

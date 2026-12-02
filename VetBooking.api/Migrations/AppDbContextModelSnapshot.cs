@@ -48,9 +48,6 @@ namespace VetBooking.api.Migrations
                     b.Property<int>("PetId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("PetId1")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("StartUtc")
                         .HasColumnType("datetime2");
 
@@ -67,8 +64,6 @@ namespace VetBooking.api.Migrations
                     b.HasIndex("OwnerId");
 
                     b.HasIndex("PetId");
-
-                    b.HasIndex("PetId1");
 
                     b.HasIndex("VetId");
 
@@ -383,14 +378,10 @@ namespace VetBooking.api.Migrations
                         .IsRequired();
 
                     b.HasOne("VetBooking.api.Models.Pet", "Pet")
-                        .WithMany()
+                        .WithMany("Appointments")
                         .HasForeignKey("PetId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("VetBooking.api.Models.Pet", null)
-                        .WithMany("Appointments")
-                        .HasForeignKey("PetId1");
 
                     b.HasOne("VetBooking.api.Models.Vet", "Vet")
                         .WithMany("Appointments")

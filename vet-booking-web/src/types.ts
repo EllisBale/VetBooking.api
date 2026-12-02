@@ -29,6 +29,44 @@ export interface PetResponse {
 }
 
 
+export interface PetDetailsResponse {
+    id: number;
+    name: string;
+    species: string;
+    breed: string;
+    dateOfBirth: string;
+    isDeceased: boolean;
+    deceasedDate: string | null;
+    weightKg: string | null;
+    gender: string | null;
+    isNeutered: boolean;
+    colourAndMarkings: string | null;
+    microchipNumber: string;
+    allergies: string | null; 
+    handlingNotes: string | null;
+    medicalNotes: string | null;
+    insuranceProvider: string | null;
+    policyNumber: string | null;
+    ownerId: number | null;
+    owner: {
+        id: number;
+        name: string;
+        email: string;
+        address: string;
+        phoneNumber: string;
+
+    } | null
+
+    appointments: {
+        id: number;
+        startUtc: string;
+        status: string;
+        appointmentTypeName: string;
+        vetName: string;
+    }[];
+}
+
+
 export interface AppointmentSummaryResponse {
     id: number;
     startUtc: string;
@@ -51,7 +89,7 @@ export interface AppointmentSummaryResponse {
 
 
 
-export interface AppointmentDetailResponse {
+export interface AppointmentDetailsResponse {
     id: number;
     startUtc: string;
     endUtc: string;
@@ -92,7 +130,7 @@ export interface AppointmentDetailResponse {
 
 
 
-export interface OwnerDetailReponse {
+export interface OwnerDetailsReponse {
     id: number;
     name: string;
     email: string;

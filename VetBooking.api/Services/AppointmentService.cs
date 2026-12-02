@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.Runtime.Serialization;
 using VetBooking.api.Data;
 using VetBooking.api.Dtos;
 using VetBooking.api.Models;
@@ -186,8 +185,7 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
 
             var hasOverlap = await HasAppointmentOverlapAsync(req.VetId.Value, req.PetId.Value,  req.StartUtc, req.EndUtc);
 
-     
-
+    
             var appointment = new Appointment
             {
                 StartUtc = req.StartUtc,
@@ -207,9 +205,6 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
                 throw new InvalidOperationException("The selected time slot conflicts with an existing appointment.");
             }
 
-
-
-           
 
             context.Appointments.Add(appointment);
             await context.SaveChangesAsync(ct);

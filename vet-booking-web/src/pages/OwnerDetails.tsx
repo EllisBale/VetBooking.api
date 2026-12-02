@@ -1,4 +1,4 @@
-import type { OwnerDetailReponse } from "../types";
+import type { OwnerDetailsReponse } from "../types";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getJson } from "../api";
@@ -10,14 +10,14 @@ const OwnerDetails = () => {
     const params = useParams<{ id: string }>();
     const navigate = useNavigate();
 
-    const [owner, setOwner] = useState<OwnerDetailReponse | null >(null);
+    const [owner, setOwner] = useState<OwnerDetailsReponse | null >(null);
     const [error, setError] = useState<string | null>(null);
 
 
     useEffect(() => {
         async function fetchDetails() {
             try {
-                const data = await getJson<OwnerDetailReponse>(`/owner/${params.id}`);
+                const data = await getJson<OwnerDetailsReponse>(`/owner/${params.id}`);
                 setOwner(data);
             }
             catch (e: any) {
@@ -47,7 +47,7 @@ const OwnerDetails = () => {
                         ← Back
                     </button>
                     <h1 className="text-2xl font-bold">{owner.name}</h1>
-                </div>
+            </div>
 
             {/* Card Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
