@@ -10,9 +10,9 @@ namespace VetBooking.api.Controllers;
 public class VetController(IVetService service) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<VetResponse>>> GetAllVets(CancellationToken cancellationToken)
+    public async Task<ActionResult<List<VetResponse>>> GetAllVets(CancellationToken ct)
     {
-        var vets = await service.GetAllAsync(cancellationToken);
+        var vets = await service.GetAllAsync(ct);
 
         if (vets is null || vets.Count is 0)
         {
@@ -23,9 +23,9 @@ public class VetController(IVetService service) : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<VetResponse?>> GetById(int id, CancellationToken cancellationToken)
+    public async Task<ActionResult<VetResponse?>> GetById(int id, CancellationToken ct)
     {
-        var vet = await service.GetByIdAsync(id, cancellationToken);
+        var vet = await service.GetByIdAsync(id, ct);
 
         if (vet is null)
         {
@@ -37,25 +37,25 @@ public class VetController(IVetService service) : ControllerBase
 
 
     [HttpPost]
-    public async Task<ActionResult<VetResponse>> CreateVet(CreateVetRequest request, CancellationToken cancellationToken)
+    public async Task<ActionResult<VetResponse>> CreateVet(CreateVetRequest req, CancellationToken ct)
     {
-        var createdVet = await service.CreateAsync(request, cancellationToken);
+        var createdVet = await service.CreateAsync(req, ct);
 
         return CreatedAtAction(nameof(GetById), new { id = createdVet.Id }, createdVet);
     }
 
     [HttpDelete("{id}")]
 
-    public async Task<IActionResult> DeleteVet(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteVet(int id, CancellationToken ct)
     {
-        var vet = await service.GetByIdAsync(id, cancellationToken);
+        var vet = await service.GetByIdAsync(id, ct);
 
         if (vet is null)
         {
             return NotFound("Vet Not Found.");
         }
 
-        var deleted = await service.DeleteAsync(id, cancellationToken);
+        var deleted = await service.DeleteAsync(id, ct);
 
         if (!deleted)
         {
@@ -68,16 +68,16 @@ public class VetController(IVetService service) : ControllerBase
 
     [HttpPut("{id}")]
 
-    public async Task<IActionResult> UpdateVet(int id, UpdateVetRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> UpdateVet(int id, UpdateVetRequest req, CancellationToken ct)
     {
-        var vet = await service.GetByIdAsync(id, cancellationToken);
+        var vet = await service.GetByIdAsync(id, ct);
 
         if (vet is null)
         {
             return NotFound("Vet Not Found.");
         }
 
-        var updated = await service.UpdateAsync(id, request, cancellationToken);
+        var updated = await service.UpdateAsync(id, req, ct);
 
         if (!updated)
         {
@@ -89,7 +89,7 @@ public class VetController(IVetService service) : ControllerBase
 
 
     [HttpGet("{vetId}/working-hours")]
-    public async Task<ActionResult<List<WorkingHoursResponse>>> GetWorkingHours(int vetId, CancellationToken cancellationToken)
+    public async Task<ActionResult<List<WorkingHoursResponse>>> GetWorkingHours(int vetId, CancellationToken ct)
     {
 
             var vetIdExist = await service.ExistsAsync(vetId);
@@ -99,7 +99,7 @@ public class VetController(IVetService service) : ControllerBase
                 return NotFound($"Vet with ID {vetId} not found.");
             }
        
-            var workingHours = await service.GetWorkingHoursAsync(vetId, cancellationToken);
+            var workingHours = await service.GetWorkingHoursAsync(vetId, ct);
 
             if (workingHours is null)
             {
@@ -117,14 +117,14 @@ public class VetController(IVetService service) : ControllerBase
 
 
     [HttpPut("{id}/working-hours/{day}")]
-    public async Task<IActionResult> SetWorkingHours(int id, DayOfWeek day, SetWorkingHoursRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> SetWorkingHours(int id, DayOfWeek day, SetWorkingHoursRequest req, CancellationToken ct)
     {
-        if (request.StartTime >= request.EndTime)
+        if (req.StartTime >= req.EndTime)
         {
             return BadRequest("Start time must be before end time.");
         }
 
-        var updated = await service.SetWorkingHoursAsync(id, day, request, cancellationToken);
+        var updated = await service.SetWorkingHoursAsync(id, day, req, ct);
         return updated ? NoContent() : NotFound("Vet not found.");
     }
 

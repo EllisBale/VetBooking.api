@@ -126,7 +126,7 @@ export default function OwnerList() {
                                             }
                                             children={
                                                 <div className="flex justify-center gap-5">
-                                                    <button className="bg-slate-200 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded cursor-pointer">
+                                                    <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded cursor-pointer">
                                                         Edit
                                                     </button>
                                                     <Link to={`/owners/${owner.id}`} className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
