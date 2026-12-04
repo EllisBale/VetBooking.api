@@ -97,7 +97,7 @@ namespace VetBooking.api.Services;
 
         public async Task<bool> DeleteOverrideAsync(int id, CancellationToken cancellationToken)
         {
-            var overrideEntity = await context.VetScheduleOverrides.FindAsync(id, cancellationToken);
+            var overrideEntity = await context.VetScheduleOverrides.FindAsync([id], cancellationToken);
 
             if (overrideEntity is null)
             {

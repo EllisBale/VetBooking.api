@@ -3,21 +3,21 @@ namespace VetBooking.api.Services;
 
     public interface IVetService
     {
-        Task<List<VetResponse>> GetAllAsync(CancellationToken cancellationToken);
+        Task<List<VetResponse>> GetAllAsync(CancellationToken ct);
 
-        Task<VetResponse?> GetByIdAsync(int id, CancellationToken cancellationToken);
+        Task<VetResponse?> GetByIdAsync(int id, CancellationToken ct);
 
-        Task<VetResponse> CreateAsync(CreateVetRequest request, CancellationToken cancellationToken);
+        Task<VetResponse> CreateAsync(CreateVetRequest req, CancellationToken ct);
 
-        Task<bool> DeleteAsync(int id, CancellationToken cancellationToken);
+        Task<bool> DeleteAsync(int id, CancellationToken ct);
 
-        Task<bool> UpdateAsync(int id, UpdateVetRequest request, CancellationToken cancellationToken);
+        Task<bool> UpdateAsync(int id, UpdateVetRequest req, CancellationToken ct);
 
         Task<bool> ExistsAsync(int id);
 
-        Task<List<WorkingHoursResponse>> GetWorkingHoursAsync(int vetId, CancellationToken cancellationToken);
+        Task<List<WorkingHoursResponse>> GetWorkingHoursAsync(int vetId, CancellationToken ct);
 
-        Task<bool> SetWorkingHoursAsync(int vetId, DayOfWeek day, SetWorkingHoursRequest request, CancellationToken cancellationToken);
+        Task<bool> SetWorkingHoursAsync(int vetId, DayOfWeek day, SetWorkingHoursRequest req, CancellationToken ct);
 
     }
 

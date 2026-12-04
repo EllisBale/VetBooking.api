@@ -144,7 +144,10 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
 
         await using var transaction = await context.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable, ct);
 
-        try {
+
+
+        try
+        {
 
             if (req is null)
             {
@@ -182,36 +185,58 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
                 throw new ArgumentException($"Appointment Type ID {req.AppointmentTypeId} does not exist.");
             }
 
+            var dayOfWeek = req.StartUtc.DayOfWeek;
+            var requestedStartTime = TimeOnly.FromDateTime(req.StartUtc);
+            var requestedEndTime = TimeOnly.FromDateTime(req.EndUtc);
 
-            var hasOverlap = await HasAppointmentOverlapAsync(req.VetId.Value, req.PetId.Value,  req.StartUtc, req.EndUtc);
 
-    
-            var appointment = new Appointment
+            var workingHours = await context.VetWorkingHours
+                .FirstOrDefaultAsync(wh => wh.VetId == req.VetId && wh.DayOfWeek == dayOfWeek, ct);
+
+            if (workingHours is not null)
             {
-                StartUtc = req.StartUtc,
-                EndUtc = req.EndUtc,
-                Status = req.Status,
-                Notes = req.Notes,
-                PetId = req.PetId ?? 0,
-                VetId = req.VetId ?? 0,
-                AppointmentTypeId = req.AppointmentTypeId ?? 0,
-                ExamRoom = req.ExamRoom,
-                OwnerId = pet.OwnerId ?? 0,
-            };
 
 
-            if (hasOverlap)
-            {
-                throw new InvalidOperationException("The selected time slot conflicts with an existing appointment.");
+                if (requestedStartTime < workingHours.StartTime || requestedEndTime > workingHours.EndTime)
+                {
+                    throw new InvalidOperationException($"Appointment time must be between {workingHours.StartTime} and {workingHours.EndTime}.");
+                }
+
+
+                var hasOverlap = await HasAppointmentOverlapAsync(req.VetId.Value, req.PetId.Value, req.StartUtc, req.EndUtc);
+
+
+                var appointment = new Appointment
+                {
+                    StartUtc = req.StartUtc,
+                    EndUtc = req.EndUtc,
+                    Status = req.Status,
+                    Notes = req.Notes,
+                    PetId = req.PetId ?? 0,
+                    VetId = req.VetId ?? 0,
+                    AppointmentTypeId = req.AppointmentTypeId ?? 0,
+                    ExamRoom = req.ExamRoom,
+                    OwnerId = pet.OwnerId ?? 0,
+                };
+
+
+                if (hasOverlap)
+                {
+                    throw new InvalidOperationException("The selected time slot conflicts with an existing appointment.");
+                }
+
+
+                context.Appointments.Add(appointment);
+                await context.SaveChangesAsync(ct);
+                await transaction.CommitAsync(ct);
+
+                var createdAppointment = await GetByIdAsync(appointment.Id, ct);
+                return createdAppointment!;
             }
 
 
-            context.Appointments.Add(appointment);
-            await context.SaveChangesAsync(ct);
-            await transaction.CommitAsync(ct);
 
-            var createdAppointment = await GetByIdAsync(appointment.Id, ct);
-            return createdAppointment!;
+            throw new InvalidOperationException("The vet does not work on this day.");
         }
 
         catch (Exception)

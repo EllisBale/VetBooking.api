@@ -113,8 +113,6 @@ public class VetController(IVetService service) : ControllerBase
 
             return Ok(workingHours);
        
-
-        
     }
 
 

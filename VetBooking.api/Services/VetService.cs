@@ -7,7 +7,7 @@ namespace VetBooking.api.Services;
 
 public class VetService(AppDbContext context) : IVetService
 {
-    public async Task<List<VetResponse>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<List<VetResponse>> GetAllAsync(CancellationToken ct)
         => await context.Vets
                 .Select(vet => new VetResponse
                 {
@@ -17,9 +17,9 @@ public class VetService(AppDbContext context) : IVetService
                     Email = vet.Email,
                     PhoneNumber = vet.PhoneNumber
                 })  
-                .ToListAsync(cancellationToken);
+                .ToListAsync(ct);
 
-    public async Task<VetResponse?> GetByIdAsync(int id, CancellationToken cancellationToken)
+    public async Task<VetResponse?> GetByIdAsync(int id, CancellationToken ct)
         => await context.Vets
                 .Where(vet => vet.Id == id)
                 .Select(vet => new VetResponse
@@ -30,30 +30,30 @@ public class VetService(AppDbContext context) : IVetService
                     Email = vet.Email,
                     PhoneNumber = vet.PhoneNumber
                 })
-                .FirstOrDefaultAsync(cancellationToken);
+                .FirstOrDefaultAsync(ct);
 
 
-    public async Task<VetResponse> CreateAsync(CreateVetRequest request, CancellationToken cancellationToken)
+    public async Task<VetResponse> CreateAsync(CreateVetRequest req, CancellationToken ct)
     {
 
-        if (await context.Vets.AnyAsync(v => v.Email == request.Email, cancellationToken))
+        if (await context.Vets.AnyAsync(v => v.Email == req.Email, ct))
         {
-            throw new ArgumentException($"A vet with the email {request.Email} already exists.");
+            throw new ArgumentException($"A vet with the email {req.Email} already exists.");
         }
 
         var vet = new Vet
         {
-            Name = request.Name,
-            Specialisation = request.Specialisation,
-            Email = request.Email,
-            PhoneNumber = request.PhoneNumber
+            Name = req.Name,
+            Specialisation = req.Specialisation,
+            Email = req.Email,
+            PhoneNumber = req.PhoneNumber
         };
 
 
         try
         {
             context.Vets.Add(vet);
-            await context.SaveChangesAsync(cancellationToken);
+            await context.SaveChangesAsync(ct);
         }
 
         catch (DbUpdateException ex)
@@ -72,9 +72,9 @@ public class VetService(AppDbContext context) : IVetService
         };
     }
 
-    public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)
+    public async Task<bool> DeleteAsync(int id, CancellationToken ct)
     {
-        var vet = await context.Vets.FindAsync(id, cancellationToken);
+        var vet = await context.Vets.FindAsync([id], ct);
 
         if (vet is null)
         {
@@ -85,7 +85,7 @@ public class VetService(AppDbContext context) : IVetService
         try
         {
             context.Vets.Remove(vet);
-            await context.SaveChangesAsync(cancellationToken);
+            await context.SaveChangesAsync(ct);
         }
 
         catch (DbUpdateException ex)
@@ -97,28 +97,28 @@ public class VetService(AppDbContext context) : IVetService
     }
 
 
-    public async Task<bool> UpdateAsync(int id, UpdateVetRequest request, CancellationToken cancellationToken)
+    public async Task<bool> UpdateAsync(int id, UpdateVetRequest req, CancellationToken ct)
     {
-        var vet = await context.Vets.FindAsync(id, cancellationToken);
+        var vet = await context.Vets.FindAsync([id], ct);
 
         if (vet is null)
         {
             return false;
         }
 
-        if (await context.Vets.AnyAsync(v => v.Email == request.Email && v.Id != id, cancellationToken))
+        if (await context.Vets.AnyAsync(v => v.Email == req.Email && v.Id != id, ct))
         {
-            throw new ArgumentException($"A vet with the email {request.Email} already exists.");
+            throw new ArgumentException($"A vet with the email {req.Email} already exists.");
         }
 
-        vet.Name = request.Name;
-        vet.Specialisation = request.Specialisation;
-        vet.Email = request.Email;
-        vet.PhoneNumber = request.PhoneNumber;
+        vet.Name = req.Name;
+        vet.Specialisation = req.Specialisation;
+        vet.Email = req.Email;
+        vet.PhoneNumber = req.PhoneNumber;
 
         try
         {
-            await context.SaveChangesAsync(cancellationToken);
+            await context.SaveChangesAsync(ct);
         }
 
         catch (DbUpdateException ex)
@@ -136,9 +136,9 @@ public class VetService(AppDbContext context) : IVetService
     }
 
 
-    public async Task<List<WorkingHoursResponse>> GetWorkingHoursAsync(int vetId, CancellationToken cancellationToken)
+    public async Task<List<WorkingHoursResponse>> GetWorkingHoursAsync(int vetId, CancellationToken ct)
     {
-        var vetExists = await context.Vets.AnyAsync(v => v.Id == vetId, cancellationToken);
+        var vetExists = await context.Vets.AnyAsync(v => v.Id == vetId, ct);
 
         if (!vetExists)
         {
@@ -155,17 +155,17 @@ public class VetService(AppDbContext context) : IVetService
                StartTime = wh.StartTime,
                EndTime = wh.EndTime
            })
-           .ToListAsync(cancellationToken);
+           .ToListAsync(ct);
     }
 
-    public async Task<bool> SetWorkingHoursAsync(int vetId, DayOfWeek day, SetWorkingHoursRequest request, CancellationToken cancellationToken)
+    public async Task<bool> SetWorkingHoursAsync(int vetId, DayOfWeek day, SetWorkingHoursRequest req, CancellationToken ct)
     {
-        if (!await context.Vets.AnyAsync(v => v.Id == vetId, cancellationToken))
+        if (!await context.Vets.AnyAsync(v => v.Id == vetId, ct))
         {
             return false;
         }
 
-        var hours = await context.VetWorkingHours.FirstOrDefaultAsync(wh => wh.VetId == vetId && wh.DayOfWeek == day, cancellationToken);
+        var hours = await context.VetWorkingHours.FirstOrDefaultAsync(wh => wh.VetId == vetId && wh.DayOfWeek == day, ct);
 
         if (hours is null)
         {
@@ -173,20 +173,20 @@ public class VetService(AppDbContext context) : IVetService
             {
                 VetId = vetId,
                 DayOfWeek = day,
-                StartTime = request.StartTime,
-                EndTime = request.EndTime
+                StartTime = req.StartTime,
+                EndTime = req.EndTime
             };
             context.VetWorkingHours.Add(hours);
         }
         else
         {
-            hours.StartTime = request.StartTime;
-            hours.EndTime = request.EndTime;
+            hours.StartTime = req.StartTime;
+            hours.EndTime = req.EndTime;
         }
 
         try
         {
-            await context.SaveChangesAsync(cancellationToken);
+            await context.SaveChangesAsync(ct);
         }
 
         catch (DbUpdateException ex)
