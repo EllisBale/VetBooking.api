@@ -7,6 +7,27 @@ export interface VetResponse {
 }
 
 
+export interface VetDetailsReponse {
+    id: number;
+    name: string;
+    specialisation: string;
+    email: string;
+    phoneNumber: string;
+
+    appointments: {
+        id: number;
+        startUtc: string;
+        endUtc: string;
+        status: string;
+        appointmentTypeName: string;
+        petName: string;
+        ownerName: string;
+        vetName: string;
+        examRoom: string | null;
+    }[];
+}
+
+
 export interface OwnerResponse {
     id: number;
     name: string;

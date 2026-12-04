@@ -19,18 +19,43 @@ public class VetService(AppDbContext context) : IVetService
                 })  
                 .ToListAsync(ct);
 
-    public async Task<VetResponse?> GetByIdAsync(int id, CancellationToken ct)
-        => await context.Vets
+    public async Task<VetDetailsReponse?> GetByIdAsync(int id, CancellationToken ct)
+    {
+
+        if (!await context.Vets.AnyAsync(v => v.Id == id, ct))
+        {
+            throw new ArgumentException("Vet with the specified ID does not exist.");
+        }
+
+        return await context.Vets
                 .Where(vet => vet.Id == id)
-                .Select(vet => new VetResponse
+                .Select(vet => new VetDetailsReponse
                 {
                     Id = vet.Id,
                     Name = vet.Name,
                     Specialisation = vet.Specialisation,
                     Email = vet.Email,
-                    PhoneNumber = vet.PhoneNumber
+                    PhoneNumber = vet.PhoneNumber,
+                    Appointments = vet.Appointments
+                        .OrderByDescending(a => a.StartUtc)
+                        .Take(10)
+                        .Select(a => new AppointmentSummaryResponse
+                        {
+                            Id = a.Id,
+                            StartUtc = a.StartUtc,
+                            EndUtc = a.EndUtc,
+                            Status = a.Status,
+                            AppointmentTypeName = a.AppointmentType.Name,
+                            PetName = a.Pet.Name,
+                            OwnerName = a.Pet.Owner != null ? a.Pet.Owner.Name : "No Owner",
+                            VetName = a.Vet.Name,
+                            ExamRoom = a.ExamRoom
+                        })
+                        .ToList()
+
                 })
                 .FirstOrDefaultAsync(ct);
+    }
 
 
     public async Task<VetResponse> CreateAsync(CreateVetRequest req, CancellationToken ct)

@@ -25,14 +25,16 @@ public class VetController(IVetService service) : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<VetResponse?>> GetById(int id, CancellationToken ct)
     {
-        var vet = await service.GetByIdAsync(id, ct);
 
-        if (vet is null)
-        {
-            return NotFound($"Vet with ID {id} not found.");
-        }
+         var vet = await service.GetByIdAsync(id, ct);
 
-        return Ok(vet);
+         if (vet is null)
+         {
+             return NotFound($"Vet with ID {id} not found.");
+         }
+
+         return Ok(vet);
+        
     }
 
 

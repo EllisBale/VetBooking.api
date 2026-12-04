@@ -4,6 +4,7 @@ import type { VetResponse } from "../types";
 import ContentCard from "./ContentCard";
 import SeachBar from "./Searchbar";
 import Spinner from "./Spinner";
+import { Link } from "react-router-dom";
 
 export default function VetList() {
     const [vets, setvets] = useState<VetResponse[]>([]);
@@ -120,9 +121,9 @@ export default function VetList() {
                                         <button className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded cursor-pointer">
                                             Edit
                                         </button>
-                                        <button className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
+                                        <Link to={`/vets/${vet.id}`} className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
                                             View Profile
-                                        </button>
+                                        </Link>
                                     </div>
                                 }
                             />
