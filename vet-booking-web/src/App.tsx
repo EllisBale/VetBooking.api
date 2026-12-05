@@ -8,12 +8,14 @@ import AppointmentDetail from "./components/AppointmentDetail";
 import OwnerDetails from "./pages/OwnerDetails";
 import PetDetails from "./pages/PetDetails";
 import VetDetails from "./pages/VetDetails";
+import Home from "./pages/Home";
 
 function App() {
 
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Home />}></Route>
         <Route element={<Layout />}>
           <Route path="/vets" element={<Vet />}></Route>
           <Route path="vets/:id" element={<VetDetails />}></Route>

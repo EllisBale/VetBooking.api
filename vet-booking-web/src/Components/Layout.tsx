@@ -35,7 +35,7 @@ export default function Layout() {
                     <div className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white font-bold text-lg">
                         V
                     </div>
-                    <span className="font-bold text-lg tracking-tight text-slate-900">
+                    <span className="font-semibold text-lg tracking-tight text-slate-900">
                         VetSystem
                     </span>
                 </div>
