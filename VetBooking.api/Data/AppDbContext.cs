@@ -92,6 +92,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .HasForeignKey(a => a.PetId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        modelBuilder.Entity<WorkingHours>()
+            .HasOne(wh => wh.Vet)
+            .WithMany(v => v.WorkingHours)
+            .HasForeignKey(wh => wh.VetId)
+            .OnDelete(DeleteBehavior.Cascade);
+
 
     }
 

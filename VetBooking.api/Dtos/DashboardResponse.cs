@@ -32,8 +32,8 @@ public record DashboardAppointmentItem(
 );
 
 public record VetOnDuty(
-    int VetId,
-    string FullName,
+    int VetId, 
+    string Name,
     TimeOnly StartTime,
     TimeOnly EndTime
 );
