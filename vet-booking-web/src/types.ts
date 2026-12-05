@@ -1,3 +1,42 @@
+
+export interface DashboardResponse {
+
+    kpis: DashBoardKpis;
+    todaysAppointments: DashBoardAppointmentItem[];
+    vetsOnDuty: VetOnDuty[];
+
+}
+
+
+export interface DashBoardKpis {
+    totalAppointmentsToday: number;
+    remainingAppointments: number;
+    checkInCount: number;
+    vetsOnDutyCount: number;
+}
+
+
+export interface DashBoardAppointmentItem {
+    id: number;
+    startUtc: string;
+    endUtc: string;
+    petId: number;
+    petName: string;
+    vetName: string;
+    appointmentTypeName: string;
+}
+
+
+
+export interface VetOnDuty {
+    id: number;
+    name: string;
+    startUtc: string;
+    endUtc: string;
+}
+
+
+
 export interface VetResponse {
     id: number;
     name: string;

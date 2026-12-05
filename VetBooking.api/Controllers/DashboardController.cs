@@ -12,6 +12,12 @@ public class DashboardController(IDashboardService service) : ControllerBase
     public async Task<IActionResult> GetDashboardData(CancellationToken ct)
     {
         var data = await service.GetDashboardDataAsync(ct);
+
+        if (data is null)
+        {
+            NotFound("Not found.");
+        }
+
         return Ok(data);
     }
 }

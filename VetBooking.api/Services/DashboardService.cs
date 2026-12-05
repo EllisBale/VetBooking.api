@@ -18,6 +18,7 @@ namespace VetBooking.api.Services;
         var app = await context.Appointments
                 .Where(a => a.StartUtc.Date == today)
                 .Include(a => a.Pet)
+                .Include(a => a.Vet)
                 .Include(a => a.AppointmentType)
                 .OrderBy(a => a.StartUtc)
                 .ToListAsync(ct);
@@ -41,7 +42,7 @@ namespace VetBooking.api.Services;
                 a.StartUtc,
                 a.EndUtc,
                 a.Status.ToString(),
-                a.ExamRoom,
+                a.ExamRoom ?? null,
                 a.PetId,
                 a.Pet.Name,
                 a.Vet.Name,
@@ -60,6 +61,7 @@ namespace VetBooking.api.Services;
                 CheckInCount: checkedInCount,
                 VetsOnDutyCount: vetsOnDutyCount
             );
+
 
             return new DashboardResponse(kpis, appointmentItems, vetOnDuty);
 
