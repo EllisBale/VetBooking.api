@@ -3,6 +3,8 @@ import { NavLink } from "react-router-dom";
 import type { DashboardResponse } from "../types";
 import { getJson } from "../api";
 import { navItems } from "../constants/navItems";
+import CalendarDay from "../components/CalendarDay";
+
 
 const Home = () => {
     const [dashboard, setdashboard] = useState<DashboardResponse | null>(null);
@@ -21,6 +23,8 @@ const Home = () => {
 
         fetchDetails();
     }, []);
+
+
 
     if (error) return <div>{error}</div>;
     if (!dashboard) return <div>Loading Dashboard details...</div>;
@@ -76,7 +80,7 @@ const Home = () => {
                     id="sidebar"
                     className={`${
                         isDropdownOpen ? "flex" : "hidden"
-                    } lg:flex flex-col w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-300 shrink-0 justify-between`}
+                    } lg:flex flex-col w-full lg:w-50 bg-white border-b lg:border-b-0 lg:border-r border-slate-300 shrink-0 justify-between`}
                 >
                     <div>
                         <div className="hidden lg:flex items-center gap-3 px-6 h-16 border-b border-slate-200">
@@ -127,7 +131,7 @@ const Home = () => {
                 {/* Main Content */}
                 <div className="flex-1 flex flex-col min-w-0 py-5 px-5 lg:px-20">
                     <h1 className="text-3xl font-semibold">Clinic Operations Dashboard</h1>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
                         <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
                             <h3 className="text-slate-600 mb-8 text-xl">Total Appointments</h3>
                             <p className="font-bold text-4xl">{dashboard.kpis.totalAppointmentsToday}</p>
@@ -148,6 +152,12 @@ const Home = () => {
                             <p className="font-bold text-4xl">{dashboard.kpis.vetsOnDutyCount}</p>
                             <span className="text-slate-600">{dashboard.kpis.vetsOnDutyCount} consult rooms active</span>
                         </div>
+                    </div>
+                </div>
+                <div className="flex flex-col  border bg-white lg:border-b-0 lg:border-r border-slate-300 pr-3 pl-5">
+                    <div className="pr-2 py-5">
+                        
+                        <CalendarDay/>
                     </div>
                 </div>
 
