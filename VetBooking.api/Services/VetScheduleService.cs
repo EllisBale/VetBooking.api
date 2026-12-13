@@ -8,7 +8,7 @@ namespace VetBooking.api.Services;
     public class VetScheduleService(AppDbContext context) : IVetScheduleService
     {
         
-        public async Task<List<VetScheduleOverrideResponse>> GetAllOverridesAsync(int vetId, CancellationToken cancellationToken)
+        public async Task<List<VetScheduleOverrideResponse>> GetAllOverridesAsync(int vetId, CancellationToken ct)
         {
             return await context.VetScheduleOverrides
                 .Where(o => o.VetId == vetId)
@@ -21,11 +21,11 @@ namespace VetBooking.api.Services;
                     EndTime = o.EndTime,
                     IsAvailable = o.IsAvailable
                 })
-                .ToListAsync(cancellationToken);
+                .ToListAsync(ct);
         }
 
 
-        public async Task<VetScheduleOverrideResponse?> GetOverrideByIdAsync(int id, CancellationToken cancellationToken)
+        public async Task<VetScheduleOverrideResponse?> GetOverrideByIdAsync(int id, CancellationToken ct)
         {
             return await context.VetScheduleOverrides
                 .Where(o => o.Id == id)
@@ -38,41 +38,41 @@ namespace VetBooking.api.Services;
                     EndTime = o.EndTime,
                     IsAvailable = o.IsAvailable
                 })
-                .FirstOrDefaultAsync(cancellationToken);
+                .FirstOrDefaultAsync(ct);
         }
 
 
    
-        public async Task<VetScheduleOverrideResponse> CreateOverrideAsync(CreateVetScheduleOverrideRequest request, CancellationToken cancellationToken)
+        public async Task<VetScheduleOverrideResponse> CreateOverrideAsync(CreateVetScheduleOverrideRequest req, CancellationToken ct)
         {
-            if (request is null)
+            if (req is null)
             {
                 throw new ArgumentException("VetSchedule request cannot be null.");
             }
 
 
-            var vetExists = await context.Vets.AnyAsync(v => v.Id == request.VetId, cancellationToken);
+            var vetExists = await context.Vets.AnyAsync(v => v.Id == req.VetId, ct);
 
             if (!vetExists)
             {
-                throw new ArgumentException($"Vet ID {request.VetId} does not exist.");
+                throw new ArgumentException($"Vet ID {req.VetId} does not exist.");
             }
 
             var overrideEntity = new VetScheduleOverride
             {
-                VetId = request.VetId,
-                IsAvailable = request.IsAvailable,
-                Date = request.Date,
-                StartTime = request.StartTime,
-                EndTime = request.EndTime,
-                Reason = request.Reason
+                VetId = req.VetId,
+                IsAvailable = req.IsAvailable,
+                Date = req.Date,
+                StartTime = req.StartTime,
+                EndTime = req.EndTime,
+                Reason = req.Reason
 
             };
 
             try
             {
                 context.VetScheduleOverrides.Add(overrideEntity);
-                await context.SaveChangesAsync(cancellationToken);
+                await context.SaveChangesAsync(ct);
             }
             
             catch (DbUpdateException ex)
@@ -95,9 +95,9 @@ namespace VetBooking.api.Services;
         }
 
 
-        public async Task<bool> DeleteOverrideAsync(int id, CancellationToken cancellationToken)
+        public async Task<bool> DeleteOverrideAsync(int id, CancellationToken ct)
         {
-            var overrideEntity = await context.VetScheduleOverrides.FindAsync([id], cancellationToken);
+            var overrideEntity = await context.VetScheduleOverrides.FindAsync([id], ct);
 
             if (overrideEntity is null)
             {
@@ -107,7 +107,7 @@ namespace VetBooking.api.Services;
             try
             {
                 context.VetScheduleOverrides.Remove(overrideEntity);
-                await context.SaveChangesAsync(cancellationToken);
+                await context.SaveChangesAsync(ct);
                 
             }
 

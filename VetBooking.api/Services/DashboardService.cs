@@ -12,8 +12,6 @@ namespace VetBooking.api.Services;
             var today = DateTime.UtcNow.Date;
             var dayOfWeek = today.DayOfWeek;
            
-          
-
 
         var app = await context.Appointments
                 .Where(a => a.StartUtc.Date == today)
@@ -26,7 +24,6 @@ namespace VetBooking.api.Services;
 
         var vetOnDuty = await context.VetWorkingHours
              .Where(wh => wh.DayOfWeek == dayOfWeek)
-             .Include(wh => wh.Vet)
              .Select(wh => new VetOnDuty(
                   wh.VetId,
                   wh.Vet.Name,
@@ -54,12 +51,16 @@ namespace VetBooking.api.Services;
             int checkedInCount = appointmentItems.Count(a => a.Status.Equals("CheckedIn", StringComparison.OrdinalIgnoreCase));
             int remainingCount = appointmentItems.Count(a => !a.Status.Equals("Completed", StringComparison.OrdinalIgnoreCase) && !a.Status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase));
             int vetsOnDutyCount = vetOnDuty.Count;
+           
 
+            
             var kpis = new DashboardKpis(
                 TotalAppointmentsToday: totalToday,
                 RemainingAppointments: remainingCount,
                 CheckInCount: checkedInCount,
                 VetsOnDutyCount: vetsOnDutyCount
+            
+
             );
 
 

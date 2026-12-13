@@ -5,6 +5,7 @@ export interface DashboardResponse {
     todaysAppointments: DashBoardAppointmentItem[];
     vetsOnDuty: VetOnDuty[];
 
+
 }
 
 

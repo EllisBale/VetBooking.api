@@ -9,10 +9,10 @@ namespace VetBooking.api.Controllers;
     public class VetScheduleOverrideController(IVetScheduleService service) : ControllerBase
     {
         [HttpGet]
-        public async Task<ActionResult<List<VetScheduleOverrideResponse>>> GetAllVetSchedule(int vetId  ,CancellationToken cancellationToken)
+        public async Task<ActionResult<List<VetScheduleOverrideResponse>>> GetAllVetSchedule(int vetId, CancellationToken ct)
         {
 
-            var schedule = await service.GetAllOverridesAsync(vetId, cancellationToken);
+            var schedule = await service.GetAllOverridesAsync(vetId, ct);
 
             if (schedule is null || schedule.Count is 0)
             {
@@ -24,9 +24,9 @@ namespace VetBooking.api.Controllers;
 
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<VetScheduleOverrideResponse>> GetOverrideById(int vetId, int id, CancellationToken cancellationToken)
+        public async Task<ActionResult<VetScheduleOverrideResponse>> GetOverrideById(int vetId, int id, CancellationToken ct)
         {
-            var schedule = await service.GetOverrideByIdAsync(id, cancellationToken);
+            var schedule = await service.GetOverrideByIdAsync(id, ct);
 
             if (schedule is null)
             {
@@ -43,16 +43,16 @@ namespace VetBooking.api.Controllers;
 
 
         [HttpPost]
-        public async Task<ActionResult<VetScheduleOverrideResponse>> CreateOverride(CreateVetScheduleOverrideRequest request, CancellationToken cancellationToken)
+        public async Task<ActionResult<VetScheduleOverrideResponse>> CreateOverride(CreateVetScheduleOverrideRequest req, CancellationToken ct)
         {
-            if (request is null)
+            if (req is null)
             {
                 return BadRequest("Vet schedule request cannot be null.");
             }
             
             try
             {
-                var createdSchedule = await service.CreateOverrideAsync(request, cancellationToken);
+                var createdSchedule = await service.CreateOverrideAsync(req, ct);
                 return CreatedAtAction(nameof(GetOverrideById), new { id = createdSchedule.Id }, createdSchedule);
             }
             catch (ArgumentException ex)
@@ -66,16 +66,16 @@ namespace VetBooking.api.Controllers;
 
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteVetSchedule(int id, CancellationToken cancellationToken)
+        public async Task<IActionResult> DeleteVetSchedule(int id, CancellationToken ct)
         {
-            var schedule = await service.GetOverrideByIdAsync(id, cancellationToken);
+            var schedule = await service.GetOverrideByIdAsync(id, ct);
 
             if (schedule is null)
             {
                 return NotFound("Schedule not found.");
             }
 
-            var deleted = await service.DeleteOverrideAsync(id, cancellationToken);
+            var deleted = await service.DeleteOverrideAsync(id, ct);
 
             if (!deleted)
             {

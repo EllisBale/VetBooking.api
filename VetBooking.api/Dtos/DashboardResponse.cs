@@ -5,7 +5,6 @@ public record DashboardResponse(
     DashboardKpis Kpis,
     List<DashboardAppointmentItem> TodaysAppointments,
     List<VetOnDuty> VetsOnDuty
-
 );
 
 

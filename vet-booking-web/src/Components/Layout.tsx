@@ -1,15 +1,5 @@
 import { NavLink , Outlet, useLocation} from "react-router-dom";
-
-
-
-const navItems = [
-    { label: "Home", path: "/" },
-    { label: "Vets", path: "/vets" },
-    { label: "Owners", path: "/owners" },
-    { label: "Pets", path: "/pets" },
-    { label: "Appointments", path: "/appointments" },
-];
-
+import { navItems } from "../constants/navItems";
 
 
 export default function Layout() {
@@ -56,7 +46,10 @@ export default function Layout() {
                         }`
                         }
                     >
-                        {item.label}
+                        <div className="flex items-center row gap-1">
+                          <img src={item.icon} alt="" className="w-4 h-4" />
+                          {item.label}
+                        </div>
                     </NavLink>
                     ))}
                 </nav>
