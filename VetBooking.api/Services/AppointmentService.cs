@@ -79,55 +79,57 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
 
     public async Task<AppointmentDetailsResponse?> GetByIdAsync(int id, CancellationToken ct)
     {
-        var app = await context.Appointments
-            .Include(a => a.Pet)
-            .Include(a => a.Vet)
-            .Include(a => a.Owner)
-            .Include(a => a.AppointmentType)
-            .FirstOrDefaultAsync(a => a.Id == id, ct);
 
-        if (app is null)
+        if (id <= 0)
         {
-            return null;
+            throw new ArgumentException("Appointment ID must be greater than zero.");
         }
 
-        return new AppointmentDetailsResponse
-        {
-            Id = app.Id,
-            StartUtc = app.StartUtc,
-            EndUtc = app.EndUtc,
-            Status = app.Status,
-            Notes = app.Notes,
-            ExamRoom = app.ExamRoom,
-            OwnerId = app.OwnerId,
-            OwnerName = app.Owner.Name,
-            OwnerEmail = app.Owner.Email,
-            OwnerPhoneNumber = app.Owner.PhoneNumber,
+        return await context.Appointments
+            .Where(a => a.Id == id)
+            .Select(a => new AppointmentDetailsResponse
+                {
+                    Id = a.Id,
+                    StartUtc = a.StartUtc,
+                    EndUtc = a.EndUtc,
+                    Status = a.Status,
+                    Notes = a.Notes,
+                    ExamRoom = a.ExamRoom,
+                    OwnerId = a.OwnerId,
+                    OwnerName = a.Owner.Name,
+                    OwnerEmail = a.Owner.Email,
+                    OwnerPhoneNumber = a.Owner.PhoneNumber,
 
-            AppointmentType = new AppointmentTypeResponse
-            {
-                Id = app.AppointmentType.Id,
-                Name = app.AppointmentType.Name,
-                DurationInMinutes = app.AppointmentType.DurationInMinutes,
-                Price = app.AppointmentType.Price
-            },
+                    AppointmentType = new AppointmentTypeResponse
+                    {
+                        Id = a.AppointmentType.Id,
+                        Name = a.AppointmentType.Name,
+                        DurationInMinutes = a.AppointmentType.DurationInMinutes,
+                        Price = a.AppointmentType.Price
+                    },
 
-            Pet = new PetResponse
-            {
-                Id = app.Pet.Id,
-                Name = app.Pet.Name,
-                Species = app.Pet.Species,
-                Breed = app.Pet.Breed,
-                DateOfBirth = app.Pet.DateOfBirth,
-                OwnerId = app.OwnerId
-            },
-            Vet = new VetResponse
-            {
-                Id = app.Vet.Id,
-                Name = app.Vet.Name,
-                Specialisation = app.Vet.Specialisation
-            }
-        };
+                    Pet = new PetResponse
+                    {
+                        Id = a.Pet.Id,
+                        Name = a.Pet.Name,
+                        Species = a.Pet.Species,
+                        Breed = a.Pet.Breed,
+                        DateOfBirth = a.Pet.DateOfBirth,
+                        OwnerId = a.OwnerId
+                    },
+                    Vet = new VetResponse
+                    {
+                        Id = a.Vet.Id,
+                        Name = a.Vet.Name,
+                        Specialisation = a.Vet.Specialisation
+                    }
+                }
+
+
+            ).FirstOrDefaultAsync(ct);
+
+ 
+
     }
 
 
@@ -143,7 +145,6 @@ public class AppointmentService(AppDbContext context) : IAppointmentService
     {
 
         await using var transaction = await context.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable, ct);
-
 
 
         try

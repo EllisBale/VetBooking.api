@@ -1,4 +1,4 @@
-import { NavLink , Outlet, useLocation} from "react-router-dom";
+import { Link, NavLink , Outlet, useLocation} from "react-router-dom";
 import { navItems } from "../constants/navItems";
 
 
@@ -21,6 +21,7 @@ export default function Layout() {
         <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-xs">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 {/* Logo */}
+                <Link to={"/"}>
                 <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white font-bold text-lg">
                         V
@@ -29,6 +30,7 @@ export default function Layout() {
                         VetSystem
                     </span>
                 </div>
+                </Link>
 
 
                 {/* Navigation */}
@@ -79,7 +81,7 @@ export default function Layout() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200 mt-auto">
+      <footer className="bg-white border-t border-border mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} VetCare System. All rights reserved.</p>
           <div className="flex items-center gap-2">

@@ -64,7 +64,7 @@ export default function CalendarList() {
     };
  
     return (
-        <div className="p-4 max-w-8xl mx-auto rounded-xl shadow-md">
+        <div className="p-4 max-w-8xl mx-auto rounded-xl ">
             <FullCalendar
                 plugins={[themePlugin, dayGridPlugin, timeGridPlugin, listPlugin]}
                 initialView="dayGridMonth"

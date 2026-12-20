@@ -39,7 +39,7 @@ const OwnerDetails = () => {
     return (
         <div>
             {/* Navigation */}
-            <div className="flex justify-between items-center border-b pb-4 dark:border-slate-800">
+            <div className="flex justify-between items-center border-b pb-4 border-border">
                     <button
                         onClick={() => navigate(-1)}
                         className="px-4 py-2 bg-slate-200 text-white dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg font-semibold transition cursor-pointer"
@@ -53,7 +53,7 @@ const OwnerDetails = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
             
                 {/* Contact Information */}
-                <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Contact Information</h3>
                     <p>Phone: {owner.phoneNumber}</p>
                     <p>Email: {owner.email}</p>
@@ -61,7 +61,7 @@ const OwnerDetails = () => {
                 </div>
 
                 {/* Registered Pets */}
-                <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Registered Pets</h3>
                     {owner.pets.length > 0 ? (
                         owner.pets?.map((pet) => (
@@ -80,7 +80,7 @@ const OwnerDetails = () => {
                 </div>
 
                 {/* Appointment History */}
-                <div className="col-span-full bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="col-span-full bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Appointment History</h3>
                     {owner.appointments.length > 0 ? (
                         owner.appointments?.map((app) => (

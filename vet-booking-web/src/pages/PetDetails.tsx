@@ -37,7 +37,7 @@ const PetDetails = () => {
     return (
         <div>
             {/* Navigation */}
-            <div className="flex justify-between items-center border-b pb-4 dark:border-slate-800">
+            <div className="flex justify-between items-center border-b pb-4 border-border">
                 <button
                     onClick={() => navigate(-1)}
                     className="px-4 py-2 bg-slate-200 text-white dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg font-semibold transition cursor-pointer"
@@ -52,7 +52,7 @@ const PetDetails = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
             
                 {/* Identification & Details */}
-                <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Identification & Details</h3>
                     <p>Name: {pet.name}</p>
                     <p>Status: {pet.isDeceased ? "Deceased" : "Alive"}</p>
@@ -68,7 +68,7 @@ const PetDetails = () => {
                     <p>Insurance Provider: {pet?.insuranceProvider}</p>
                     <p>Policy Number: {pet?.policyNumber}</p>
                     
-                    <hr className="mt-2" />
+                    <hr className="mt-2 border-border" />
                     <h4 className="mt-2 text-lg">Owner Details</h4>
                         {pet.owner ? (
                             <div>
@@ -86,23 +86,23 @@ const PetDetails = () => {
 
 
                 {/* Clinical & Safety Flags */}
-                <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Clinical & Safety Flags</h3>
                         <h4>Allergies:</h4>
-                        <div className="border rounded-lg p-2 min-h-20 max-h-40 scroll-smooth scrollbar-thin overflow-auto">
+                        <div className="border border-border rounded-lg p-2 min-h-20 max-h-40 scroll-smooth scrollbar-thin overflow-auto">
                             <p>
                                 {pet.allergies}
                             </p>
                         </div>
                         <h4 className="mt-2">Handling Notes:</h4>
-                        <div className="border rounded-lg p-2 min-h-20 max-h-40 scroll-smooth scrollbar-thin overflow-auto">
+                        <div className="border border-border rounded-lg p-2 min-h-20 max-h-40 scroll-smooth scrollbar-thin overflow-auto">
                             <p>
                                {pet.handlingNotes}
                             </p>
                         </div>
 
                         <h4 className="mt-2">Medical Notes:</h4>
-                        <div className="border rounded-lg p-2 min-h-20 max-h-40 scroll-smooth scrollbar-thin overflow-auto">
+                        <div className="border border-border rounded-lg p-2 min-h-20 max-h-40 scroll-smooth scrollbar-thin overflow-auto">
                             <p>
                                {pet.medicalNotes}
                             </p>
@@ -111,7 +111,7 @@ const PetDetails = () => {
 
 
                 {/* Appointment History */}
-                <div className="col-span-full bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="col-span-full bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Appointment History</h3>
                     {pet.appointments.length > 0 ? (
                         pet.appointments.map((app) => (

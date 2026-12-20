@@ -80,10 +80,10 @@ const Home = () => {
                     id="sidebar"
                     className={`${
                         isDropdownOpen ? "flex" : "hidden"
-                    } lg:flex flex-col w-full lg:w-50 bg-white border-b lg:border-b-0 lg:border-r border-slate-300 shrink-0 justify-between`}
+                    } lg:flex flex-col w-full lg:w-50 bg-white border-b lg:border-b-0 lg:border-r border-border shrink-0 justify-between`}
                 >
                     <div>
-                        <div className="hidden lg:flex items-center gap-3 px-6 h-16 border-b border-slate-200">
+                        <div className="hidden lg:flex items-center gap-3 px-6 h-16 border-b border-border">
                             <div className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white font-bold text-lg">
                                 V
                             </div>
@@ -121,7 +121,7 @@ const Home = () => {
                     </div>
 
                     <div className="relative flex flex-col">
-                        <div className="flex items-center gap-3 p-4 border-t border-slate-200">
+                        <div className="flex items-center gap-3 p-4 border-t border-border">
                             <div>UI</div>
                             <div className="min-w-0 flex-1">User</div>
                         </div>
@@ -132,29 +132,28 @@ const Home = () => {
                 <div className="flex-1 flex flex-col min-w-0 py-5 px-5 lg:px-20">
                     <h1 className="text-3xl font-semibold">Clinic Operations Dashboard</h1>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
-                        <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                        <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                             <h3 className="text-slate-600 mb-8 text-xl">Total Appointments</h3>
                             <p className="font-bold text-4xl">{dashboard.kpis.totalAppointmentsToday}</p>
                         </div>
 
-                        <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
-                            <h3 className="text-slate-600 mb-8 text-xl">Remaining Appointments</h3>
+                        <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
+                            <h3 className="text-slate-600 mb-8 text-xl">Remaining Appointments </h3>
                             <p className="font-bold text-4xl">{dashboard.kpis.remainingAppointments}</p>
                         </div>
 
-                        <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                        <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                             <h3 className="text-slate-600 mb-8 text-xl">Check-in</h3>
                             <p className="font-bold text-4xl">{dashboard.kpis.checkInCount}</p>
                         </div>
 
-                        <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                        <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                             <h3 className="text-slate-600 mb-8 text-xl">Vets on Duty</h3>
                             <p className="font-bold text-4xl">{dashboard.kpis.vetsOnDutyCount}</p>
-                            <span className="text-slate-600">{dashboard.kpis.vetsOnDutyCount} consult rooms active</span>
                         </div>
                     </div>
                 </div>
-                <div className="flex flex-col  border bg-white lg:border-b-0 lg:border-r border-slate-300 pr-3 pl-5">
+                <div className="flex flex-col  border bg-white lg:border-b-0 lg:border-r border-border pr-3 pl-5">
                     <div className="pr-2 py-5">
                         
                         <CalendarDay/>

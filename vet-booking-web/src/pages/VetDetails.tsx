@@ -38,7 +38,7 @@ const VetDetails = () => {
 return (
     <div>
         {/* Navigation */}
-            <div className="flex justify-between items-center border-b pb-4 dark:border-slate-800">
+            <div className="flex justify-between items-center border-b pb-4 border-b-border">
                 <button
                     onClick={() => navigate(-1)}
                     className="px-4 py-2 bg-slate-200 text-white dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg font-semibold transition cursor-pointer"
@@ -53,7 +53,7 @@ return (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
             
                 {/* Vet Details */}
-                <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Vet Details</h3>
                     <p>Name: {vet.name}</p>
                     <p>Specialisation: {vet.specialisation}</p>
@@ -63,14 +63,14 @@ return (
 
 
                 {/* Working Hours */}
-                <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Working Hours</h3>
                        
                 </div>
 
 
                 {/* Appointment History */}
-                <div className="col-span-full bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md">
+                <div className="col-span-full bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                     <h3 className="mb-8 text-2xl">Appointment History</h3>
                         {vet.appointments.length > 0 ? (
                             vet.appointments.map((app) => (

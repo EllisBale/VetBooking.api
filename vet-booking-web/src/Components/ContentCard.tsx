@@ -16,7 +16,7 @@ export default function ContentCard({
   className = "",
 }: ContentCardProps) {
   return (
-    <div className={`bg-white rounded-xl border border-slate-200 shadow-xs p-5 transition-shadow hover:shadow-md ${className}`}>
+    <div className={`bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md ${className}`}>
       {/* Card Header */}
       {(title || subtitle || actions) && (
         <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
