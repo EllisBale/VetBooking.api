@@ -9,6 +9,7 @@ import OwnerDetails from "./pages/OwnerDetails";
 import PetDetails from "./pages/PetDetails";
 import VetDetails from "./pages/VetDetails";
 import Home from "./pages/Home";
+import VetCreate from "./pages/VetCreate";
 
 function App() {
 
@@ -19,6 +20,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/vets" element={<Vet />}></Route>
           <Route path="vets/:id" element={<VetDetails />}></Route>
+          <Route path="/vets/create/" element={<VetCreate />}></Route>
           <Route path="/owners" element={<Owner />}></Route>
           <Route path="/owners/:id" element={<OwnerDetails />}></Route>
           <Route path="/pets" element={<Pet />}></Route>

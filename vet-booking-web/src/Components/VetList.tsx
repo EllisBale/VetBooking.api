@@ -52,10 +52,12 @@ export default function VetList() {
     return (
         <div>
             <div className="flex row justify-between mb-10">
-                <h2> Veterinarians </h2>
-                <button className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
-                   + Add New Vet
-                </button>
+                <h2 className=" small-h2  big-h2"> Veterinarians </h2>
+                
+                    <Link to={"/vets/create"} className="inline-block whitespace-nowrap  bg-brand hover:bg-brand-hover text-white text-center font-bold py-3 px-6 rounded cursor-pointer">
+                    + Add New Vet
+                    </Link>
+
             </div>
 
              <div className="flex justify-end">

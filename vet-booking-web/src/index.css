@@ -24,5 +24,7 @@ body {
 
 
 h2 {
-  @apply text-5xl font-bold;
+  @apply text-xl sm:text-4xl md:text-5xl font-bold;
 }
+
+

@@ -5,7 +5,6 @@ export interface DashboardResponse {
     todaysAppointments: DashBoardAppointmentItem[];
     vetsOnDuty: VetOnDuty[];
 
-
 }
 
 
@@ -212,4 +211,12 @@ export interface OwnerDetailsReponse {
         petName: string;
         appointmentTypeName: string;
     }[];
+}
+
+
+export interface VetFormCreateRequest {
+    name: string;
+    specialisation: string;
+    email: string;
+    phonenumber: string;
 }

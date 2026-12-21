@@ -14,6 +14,7 @@ namespace VetBooking.api.Dtos;
         public string Specialisation { get; set; } = string.Empty;
 
         [Required]
+        [EmailAddress(ErrorMessage = "Invalid email format.")]
         [StringLength(100)]
         public string Email { get; set; } = string.Empty;
 
