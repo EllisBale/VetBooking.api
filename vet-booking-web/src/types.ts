@@ -220,3 +220,12 @@ export interface VetFormCreateRequest {
     email: string;
     phonenumber: string;
 }
+
+
+export interface OwnerFormRequest {
+    name: string;
+    email: string;
+    address: string;
+    phoneNumber: string;
+    isActive: boolean;
+}

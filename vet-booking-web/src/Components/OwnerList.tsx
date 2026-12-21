@@ -52,9 +52,9 @@ export default function OwnerList() {
              <div>
                         <div className="flex row justify-between mb-10">
                             <h2> Owners </h2>
-                            <button className="bg-brand hover:bg-brand-hover text-white font-bold py-2 px-6 rounded cursor-pointer">
+                            <Link to={"/owners/create"} className="inline-block whitespace-nowrap  bg-brand hover:bg-brand-hover text-white text-center font-bold py-3 px-6 rounded cursor-pointer">
                                + Add New Owner
-                            </button>
+                            </Link>
                         </div>
             
                          <div className="flex justify-end">
