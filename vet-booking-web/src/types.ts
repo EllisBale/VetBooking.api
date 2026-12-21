@@ -229,3 +229,25 @@ export interface OwnerFormRequest {
     phoneNumber: string;
     isActive: boolean;
 }
+
+
+export interface PetFormRequest {
+
+    name: string;
+    species: string;
+    breed: string;
+    dateOfBirth: string;
+    isDeceased: string;
+    deceasedDate?: string;
+    weightKg?: string;
+    gender?: string;
+    isNeutered: boolean;
+    colourAndMarkings?: string;
+    MicrochipNumber?: string;
+    allergies?: string;
+    handlingNotes?: string;
+    medicalNotes?: string;
+    insuranceProvider?: string;
+    policyNumber?: string;
+    ownerId?: number | string;
+}
