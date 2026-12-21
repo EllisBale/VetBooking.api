@@ -237,17 +237,17 @@ export interface PetFormRequest {
     species: string;
     breed: string;
     dateOfBirth: string;
-    isDeceased: string;
-    deceasedDate?: string;
-    weightKg?: string;
+    isDeceased: boolean;
+    deceasedDate?: string | null;
+    weightKg?: string | null;
     gender?: string;
     isNeutered: boolean;
     colourAndMarkings?: string;
-    MicrochipNumber?: string;
+    microchipNumber?: string | null;
     allergies?: string;
     handlingNotes?: string;
     medicalNotes?: string;
     insuranceProvider?: string;
     policyNumber?: string;
-    ownerId?: number | string;
+    ownerId?: number | null;
 }

@@ -188,8 +188,8 @@ namespace VetBooking.api.Migrations
                     b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
 
-                    b.Property<DateTime?>("DeceasedDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly?>("DeceasedDate")
+                        .HasColumnType("date");
 
                     b.Property<string>("Gender")
                         .HasColumnType("nvarchar(max)");

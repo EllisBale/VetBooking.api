@@ -24,7 +24,7 @@ namespace VetBooking.api.Dtos;
         [DefaultValue(false)]
         public bool IsDeceased { get; set; } = false;
 
-        public DateTime? DeceasedDate { get; set; }
+        public DateOnly? DeceasedDate { get; set; }
 
         public double? WeightKg { get; set; }
 
@@ -32,7 +32,6 @@ namespace VetBooking.api.Dtos;
         [StringLength(100)]
         public string? Gender { get; set; }
 
-        [Required]
         [DefaultValue(false)]
         public bool IsNeutered { get; set; }
 

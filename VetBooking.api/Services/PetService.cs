@@ -76,12 +76,16 @@ namespace VetBooking.api.Services;
         public async Task<PetDetailsResponse?> CreateAsync(CreatePetRequest req, CancellationToken ct)
         {
 
-            var ownerExists = await context.Owners.AnyAsync(owner => owner.Id == req.OwnerId, ct);
-
-            if (!ownerExists)
+            if (req.OwnerId.HasValue)
             {
-                return null;
+                var ownerExists = await context.Owners.AnyAsync(owner => owner.Id == req.OwnerId, ct);
+
+                if (!ownerExists)
+                {
+                    return null;
+                }
             }
+ 
 
             var pet = new Pet
             {
@@ -101,7 +105,7 @@ namespace VetBooking.api.Services;
                 MedicalNotes = req.MedicalNotes,
                 InsuranceProvider = req.InsuranceProvider,
                 PolicyNumber = req.PolicyNumber,
-                OwnerId = req.OwnerId ?? 0
+                OwnerId = req.OwnerId
             };
 
             try
@@ -134,7 +138,7 @@ namespace VetBooking.api.Services;
                 MedicalNotes = pet.MedicalNotes,
                 InsuranceProvider = pet.InsuranceProvider,
                 PolicyNumber = pet.PolicyNumber,
-                OwnerId = pet.OwnerId ?? 0,
+                OwnerId = pet.OwnerId,
 
                 Owner = pet.Owner != null ? new OwnerResponse
                 {

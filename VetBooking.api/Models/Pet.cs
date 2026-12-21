@@ -8,7 +8,7 @@
         public string Breed { get; set; } = string.Empty;
         public DateOnly DateOfBirth { get; set; }
         public bool IsDeceased { get; set; } = false;
-        public DateTime? DeceasedDate { get; set; }
+        public DateOnly? DeceasedDate { get; set; }
         public double? WeightKg { get; set; }
         public string? Gender { get; set; }
         public bool IsNeutered { get; set; }
@@ -20,7 +20,7 @@
         public string? InsuranceProvider { get; set; }
         public string? PolicyNumber { get; set; }
         public int? OwnerId { get; set; }
-        public Owner Owner { get; set; } = null!;
+        public Owner? Owner { get; set; }
         public List<Appointment> Appointments { get; set; } = new();
     }
 
