@@ -98,7 +98,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .HasForeignKey(wh => wh.VetId)
             .OnDelete(DeleteBehavior.Cascade);
 
-
     }
 
 }

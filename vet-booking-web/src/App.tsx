@@ -12,6 +12,7 @@ import Home from "./pages/Home";
 import VetCreate from "./pages/VetCreate";
 import OwnerCreate from "./pages/OwnerCreate";
 import PetCreate from "./pages/PetCreate";
+import AppointmentCreate from "./pages/AppointmentCreate";
 
 function App() {
 
@@ -31,6 +32,7 @@ function App() {
           <Route path="/pets/create/" element={<PetCreate />}></Route>
           <Route path="/appointments" element={<AppointmentsCalendar />}></Route>
           <Route path="/appointments/:id" element={<AppointmentDetail />}></Route>
+          <Route path="/appointments/create/" element={<AppointmentCreate />}></Route>
         </Route>
       </Routes>
     </BrowserRouter>

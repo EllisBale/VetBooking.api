@@ -4,6 +4,6 @@ namespace VetBooking.api.Services;
 
     public interface IDashboardService
     {
-        Task<DashboardResponse> GetDashboardDataAsync(CancellationToken ct);
+        Task<DashboardResponse> GetDashboardDataAsync(TimeOnly endTime, TimeOnly startTime, CancellationToken ct);
     }
 

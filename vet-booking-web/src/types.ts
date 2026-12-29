@@ -20,6 +20,8 @@ export interface DashBoardAppointmentItem {
     id: number;
     startUtc: string;
     endUtc: string;
+    status: string;
+    examRoom: string | null;
     petId: number;
     petName: string;
     vetName: string;
@@ -29,8 +31,8 @@ export interface DashBoardAppointmentItem {
 
 
 export interface VetOnDuty {
-    id: number;
-    name: string;
+    vetId: number;
+    vetName: string;
     startUtc: string;
     endUtc: string;
 }
@@ -214,6 +216,13 @@ export interface OwnerDetailsReponse {
 }
 
 
+export interface WorkingHoursResponse {
+    dayOfWeek: string;
+    startTime: string;
+    endTime: string;
+}
+
+
 export interface VetFormCreateRequest {
     name: string;
     specialisation: string;
@@ -250,4 +259,15 @@ export interface PetFormRequest {
     insuranceProvider?: string;
     policyNumber?: string;
     ownerId?: number | null;
+}
+
+export interface AppointmentFormRequest {
+    startUtc: string;
+    endUtc: string;
+    status: number;
+    notes?: string;
+    examRoom?: string;
+    petId?: number;
+    vetId?: number;
+    appointmentTypeId?: number;
 }

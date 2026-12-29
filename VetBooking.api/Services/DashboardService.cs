@@ -7,13 +7,15 @@ namespace VetBooking.api.Services;
 
     public class DashboardService(AppDbContext context) : IDashboardService
     {
-        public async Task<DashboardResponse> GetDashboardDataAsync(CancellationToken ct) {
+        public async Task<DashboardResponse> GetDashboardDataAsync(TimeOnly endTime, TimeOnly startTime, CancellationToken ct) {
 
             var today = DateTime.UtcNow.Date;
+            var tomorrow = today.AddDays(1);
             var dayOfWeek = today.DayOfWeek;
            
 
         var app = await context.Appointments
+                .AsNoTracking()
                 .Where(a => a.StartUtc.Date == today)
                 .Include(a => a.Pet)
                 .Include(a => a.Vet)
@@ -23,7 +25,9 @@ namespace VetBooking.api.Services;
 
 
         var vetOnDuty = await context.VetWorkingHours
-             .Where(wh => wh.DayOfWeek == dayOfWeek)
+             .Where(wh => wh.DayOfWeek == dayOfWeek 
+                        && wh.StartTime < endTime
+                        && wh.EndTime > startTime)
              .Select(wh => new VetOnDuty(
                   wh.VetId,
                   wh.Vet.Name,

@@ -15,7 +15,7 @@ import "@fullcalendar/react/themes/monarch/palettes/purple.css";
 
 import type { AppointmentSummaryResponse } from "../types";
 import AppointmentModal from "./AppointmentModal";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function CalendarList() {
     const navigate = useNavigate();
@@ -64,7 +64,12 @@ export default function CalendarList() {
     };
  
     return (
-        <div className="p-4 max-w-8xl mx-auto rounded-xl ">
+        <div className="p-4 max-w-8xl mx-auto rounded-xl">
+            <div className="flex justify-end mb-10">
+              <Link to={"/appointments/create"} className="inline-block whitespace-nowrap  bg-brand hover:bg-brand-hover text-white text-center font-bold py-3 px-6 rounded cursor-pointer">
+                               + Add Appointment
+                </Link>
+            </div>
             <FullCalendar
                 plugins={[themePlugin, dayGridPlugin, timeGridPlugin, listPlugin]}
                 initialView="dayGridMonth"
