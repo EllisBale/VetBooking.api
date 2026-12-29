@@ -1,3 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+
+
 @import "tailwindcss";
 
 
@@ -20,6 +24,9 @@
 body {
   background-color: #fff;
   color: aliceblue;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal
 }
 
 

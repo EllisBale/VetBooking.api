@@ -133,7 +133,7 @@ const Home = () => {
 
                 {/* Main Content */}
                 <div className="flex-1 flex flex-col min-w-0 py-5 px-5 lg:px-20">
-                    <h1 className="text-3xl font-semibold">Clinic Operations Dashboard</h1>
+                    <h1 className="text-3xl font-semibold m-5">Clinic Operations Dashboard</h1>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
                         <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
                              <div className="flex items-center justify-center row gap-3 mb-4">
