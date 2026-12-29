@@ -7,17 +7,35 @@ namespace VetBooking.api.Services;
 
 public class VetService(AppDbContext context) : IVetService
 {
+
+
+    private static VetResponse ToVetResponse(Vet vet) => new()
+    {
+        Id = vet.Id,
+        Name = vet.Name,
+        Specialisation = vet.Specialisation,
+        Email = vet.Email,
+        PhoneNumber = vet.PhoneNumber
+    };
+
+
+    private static WorkingHoursResponse ToWorkingHoursResponse(WorkingHours wh) => new()
+    {
+        DayOfWeek = wh.DayOfWeek,
+        StartTime = wh.StartTime,
+        EndTime = wh.EndTime
+    };
+
+
+
     public async Task<List<VetResponse>> GetAllAsync(CancellationToken ct)
-        => await context.Vets
-                .Select(vet => new VetResponse
-                {
-                    Id = vet.Id,
-                    Name = vet.Name,
-                    Specialisation = vet.Specialisation,
-                    Email = vet.Email,
-                    PhoneNumber = vet.PhoneNumber
-                })  
-                .ToListAsync(ct);
+    {
+        var vets = await context.Vets
+            .AsNoTracking()
+            .ToListAsync(ct);
+
+        return [..vets.Select(ToVetResponse)];
+    }
 
     public async Task<VetDetailsReponse?> GetByIdAsync(int id, CancellationToken ct)
     {
@@ -87,15 +105,9 @@ public class VetService(AppDbContext context) : IVetService
         }
 
 
-        return new VetResponse
-        {
-            Id = vet.Id,
-            Name = vet.Name,
-            Specialisation = vet.Specialisation,
-            Email = vet.Email,
-            PhoneNumber = vet.PhoneNumber
-        };
+        return ToVetResponse(vet);
     }
+       
 
     public async Task<bool> DeleteAsync(int id, CancellationToken ct)
     {
@@ -171,16 +183,13 @@ public class VetService(AppDbContext context) : IVetService
         }
 
  
-        return await context.VetWorkingHours
+        var workingHours = await context.VetWorkingHours
+           .AsNoTracking()
            .Where(wh => wh.VetId == vetId)
            .OrderBy(wh => wh.DayOfWeek)
-           .Select(wh => new WorkingHoursResponse
-           {
-               DayOfWeek = wh.DayOfWeek,
-               StartTime = wh.StartTime,
-               EndTime = wh.EndTime
-           })
            .ToListAsync(ct);
+
+        return [..workingHours.Select(ToWorkingHoursResponse)];
     }
 
     public async Task<bool> SetWorkingHoursAsync(int vetId, DayOfWeek day, SetWorkingHoursRequest req, CancellationToken ct)

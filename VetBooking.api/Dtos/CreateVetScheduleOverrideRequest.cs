@@ -7,19 +7,15 @@ namespace VetBooking.api.Dtos;
         [Required]
         public int VetId { get; set; }
 
-        [Required]
         public bool IsAvailable { get; set; }
 
         [Required]
         public DateOnly Date { get; set; }
 
-        [Required]
-        public TimeOnly StartTime { get; set; }
+        public TimeOnly? StartTime { get; set; }
 
-        [Required]
-        public TimeOnly EndTime { get; set; }
+        public TimeOnly? EndTime { get; set; }
 
-        [Required]
         [StringLength(200)]
         public string? Reason { get; set; } = null!;
     }

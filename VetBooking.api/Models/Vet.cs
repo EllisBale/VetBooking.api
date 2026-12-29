@@ -7,7 +7,7 @@
         public string Specialisation { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string PhoneNumber { get; set; } = string.Empty;
-        public List<WorkingHours> WorkingHours { get; set; } = new();
-        public List<Appointment> Appointments { get; set; } = new();
+        public List<WorkingHours> WorkingHours { get; set; } = [];
+        public List<Appointment> Appointments { get; set; } = [];
     }
 

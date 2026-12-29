@@ -66,7 +66,6 @@ namespace VetBooking.api.Services;
 
             return new DashboardResponse(kpis, appointmentItems, vetOnDuty);
 
-
-    }
+        }
     }
 

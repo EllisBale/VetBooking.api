@@ -11,17 +11,12 @@ namespace VetBooking.api.Services;
         public async Task<List<VetScheduleOverrideResponse>> GetAllOverridesAsync(int vetId, CancellationToken ct)
         {
             return await context.VetScheduleOverrides
+                .AsNoTracking()
                 .Where(o => o.VetId == vetId)
-                .Select(o => new VetScheduleOverrideResponse
-                {
-                    Id = o.Id,
-                    VetId = o.VetId,
-                    Date = o.Date,
-                    StartTime = o.StartTime,
-                    EndTime = o.EndTime,
-                    IsAvailable = o.IsAvailable
-                })
+                .OrderBy(o => o.Date)
+                .Select(o => ToResponse(o))
                 .ToListAsync(ct);
+
         }
 
 
@@ -29,20 +24,12 @@ namespace VetBooking.api.Services;
         {
             return await context.VetScheduleOverrides
                 .Where(o => o.Id == id)
-                .Select(o => new VetScheduleOverrideResponse
-                {
-                    Id = o.Id,
-                    VetId = o.VetId,
-                    Date = o.Date,
-                    StartTime = o.StartTime,
-                    EndTime = o.EndTime,
-                    IsAvailable = o.IsAvailable
-                })
+                .Select(o => ToResponse(o))
                 .FirstOrDefaultAsync(ct);
         }
 
+            
 
-   
         public async Task<VetScheduleOverrideResponse> CreateOverrideAsync(CreateVetScheduleOverrideRequest req, CancellationToken ct)
         {
             if (req is null)
@@ -56,6 +43,19 @@ namespace VetBooking.api.Services;
             if (!vetExists)
             {
                 throw new ArgumentException($"Vet ID {req.VetId} does not exist.");
+            }
+
+            if (req.IsAvailable)
+            {
+                if (!req.StartTime.HasValue || !req.EndTime.HasValue) 
+                {
+                    throw new ArgumentException("StartTime and EndTime are required when isAvailable is true.");
+                }
+
+                if (req.StartTime.Value >= req.EndTime.Value)
+                {
+                    throw new ArgumentException("StartTime must be earlier than EndTime.");
+                }
             }
 
             var overrideEntity = new VetScheduleOverride
@@ -118,6 +118,19 @@ namespace VetBooking.api.Services;
 
             return true;
         }
+
+
+
+        private static VetScheduleOverrideResponse ToResponse(VetScheduleOverride o) => new()
+        {
+            Id = o.Id,
+            VetId = o.VetId,
+            Date = o.Date,
+            StartTime = o.StartTime,
+            EndTime = o.EndTime,
+            IsAvailable = o.IsAvailable,
+            Reason = o.Reason
+        };
 
     }
 

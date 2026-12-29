@@ -7,8 +7,46 @@ namespace VetBooking.api.Services;
 
     public class PetService(AppDbContext context) : IPetService
     {
+
+        private static PetDetailsResponse ToPetDetailsResponse(Pet pet) => new()
+        {
+            Id = pet.Id,
+            Name = pet.Name,
+            Species = pet.Species,
+            Breed = pet.Breed,
+            DateOfBirth = pet.DateOfBirth,
+            IsDeceased = pet.IsDeceased,
+            DeceasedDate = pet.DeceasedDate,
+            WeightKg = pet.WeightKg,
+            Gender = pet.Gender,
+            IsNeutered = pet.IsNeutered,
+            ColourAndMarkings = pet.ColourAndMarkings,
+            MicrochipNumber = pet.MicrochipNumber,
+            Allergies = pet.Allergies,
+            HandlingNotes = pet.HandlingNotes,
+            MedicalNotes = pet.MedicalNotes,
+            InsuranceProvider = pet.InsuranceProvider,
+            PolicyNumber = pet.PolicyNumber,
+            OwnerId = pet.OwnerId ?? 0,
+            Owner = pet.Owner != null ? new OwnerResponse
+            {
+                Id = pet.Owner.Id,
+                Name = pet.Owner.Name,
+                Email = pet.Owner.Email,
+                Address = pet.Owner.Address,
+                PhoneNumber = pet.Owner.PhoneNumber
+            } : null,
+
+            Appointments = []
+
+        };
+
+
+
+
         public async Task<List<PetResponse>> GetAllAsync(CancellationToken ct)
             => await context.Pets
+                    .AsNoTracking()
                     .Select(pet => new PetResponse
                     {
                         Id = pet.Id,
@@ -25,6 +63,7 @@ namespace VetBooking.api.Services;
 
         public async Task<PetDetailsResponse?> GetByIdAsync(int id, CancellationToken ct)
             => await context.Pets
+                    .AsNoTracking()
                     .Where(pet => pet.Id == id)
                     .Select(pet => new PetDetailsResponse
                     {
@@ -120,35 +159,8 @@ namespace VetBooking.api.Services;
             }
 
 
-            return new PetDetailsResponse
-            {
-                Name = pet.Name,
-                Species = pet.Species,
-                Breed = pet.Breed,
-                DateOfBirth = pet.DateOfBirth,
-                IsDeceased = pet.IsDeceased,
-                DeceasedDate = pet.DeceasedDate,
-                WeightKg = pet.WeightKg,
-                Gender = pet.Gender,
-                IsNeutered = pet.IsNeutered,
-                ColourAndMarkings = pet.ColourAndMarkings,
-                MicrochipNumber = pet.MicrochipNumber,
-                Allergies = pet.Allergies,
-                HandlingNotes = pet.HandlingNotes,
-                MedicalNotes = pet.MedicalNotes,
-                InsuranceProvider = pet.InsuranceProvider,
-                PolicyNumber = pet.PolicyNumber,
-                OwnerId = pet.OwnerId,
-
-                Owner = pet.Owner != null ? new OwnerResponse
-                {
-                    Id = pet.Owner.Id,
-                    Name = pet.Owner.Name,
-                    Email = pet.Owner.Email,
-                    Address = pet.Owner.Address,
-                    PhoneNumber = pet.Owner.PhoneNumber
-                } : null
-            };
+            return ToPetDetailsResponse(pet);
+            
         }
 
 

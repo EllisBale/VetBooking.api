@@ -9,6 +9,7 @@ public class OwnerService(AppDbContext context) : IOwnerService
 {
     public async Task<List<OwnerResponse>> GetAllAsync(CancellationToken ct)
        => await context.Owners
+             .AsNoTracking()
              .Select(owner => new OwnerResponse
              {
                  Id = owner.Id,
@@ -25,6 +26,7 @@ public class OwnerService(AppDbContext context) : IOwnerService
 
     public async Task<OwnerDetailsResponse?> GetByIdAsync(int id, CancellationToken ct)
         => await context.Owners
+            .AsNoTracking()
             .Where(owner => owner.Id == id)
             .Select(owner => new OwnerDetailsResponse
             {

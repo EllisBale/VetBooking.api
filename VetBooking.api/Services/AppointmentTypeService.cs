@@ -7,44 +7,54 @@ namespace VetBooking.api.Services;
 
     public class AppointmentTypeService(AppDbContext context) : IAppointmentTypeService
     {
-        public async Task<List<AppointmentTypeResponse>> GetAllAsync(CancellationToken cancellationToken)
-            => await context.AppointmentTypes
-                .Select(a => new AppointmentTypeResponse
-                {
-                    Id = a.Id,
-                    Name = a.Name,
-                    DurationInMinutes = a.DurationInMinutes,
-                    Price = a.Price
-                })
-                .ToListAsync(cancellationToken);
 
-        public async Task<AppointmentTypeResponse?> GetByIdAsync(int id, CancellationToken cancellationToken)
-            => await context.AppointmentTypes
-                .Where(a => a.Id == id)
-                .Select(a => new AppointmentTypeResponse
-                {
-                    Id = a.Id,
-                    Name = a.Name,
-                    DurationInMinutes = a.DurationInMinutes,
-                    Price = a.Price
-                })
-                .FirstOrDefaultAsync(cancellationToken);
 
-        public async Task<AppointmentTypeResponse> CreateAsync(CreateAppointmentTypeRequest request, CancellationToken cancellationToken)
+        private static AppointmentTypeResponse ToAppointmentTypeResponse(AppointmentType app) => new()
+        {
+            Id = app.Id,
+            Name = app.Name,
+            DurationInMinutes = app.DurationInMinutes,
+            Price = app.Price
+        };
+
+
+        public async Task<List<AppointmentTypeResponse>> GetAllAsync(CancellationToken ct)
+        {
+            var appointments = await context.AppointmentTypes
+                .AsNoTracking()
+                .ToListAsync(ct);
+
+            return [..appointments.Select(ToAppointmentTypeResponse)];
+        }
+
+
+        public async Task<AppointmentTypeResponse?> GetByIdAsync(int id, CancellationToken ct)
+        {
+
+            var appointmentType = await context.AppointmentTypes
+                .AsNoTracking()
+                .FirstOrDefaultAsync(app => app.Id == id, ct);
+
+            return appointmentType is null ? null : ToAppointmentTypeResponse(appointmentType);
+
+
+        }
+
+        public async Task<AppointmentTypeResponse> CreateAsync(CreateAppointmentTypeRequest req, CancellationToken ct)
         {
            
             var appointmentType = new AppointmentType
             {
-                Name = request.Name,
-                DurationInMinutes = request.DurationInMinutes,
-                Price = request.Price
+                Name = req.Name,
+                DurationInMinutes = req.DurationInMinutes,
+                Price = req.Price
             };
 
 
             try
             {
                 context.AppointmentTypes.Add(appointmentType);
-                await context.SaveChangesAsync(cancellationToken);
+                await context.SaveChangesAsync(ct);
             }
 
             catch (DbUpdateException ex)
@@ -62,9 +72,9 @@ namespace VetBooking.api.Services;
             };
         }
 
-        public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken)
+        public async Task<bool> DeleteAsync(int id, CancellationToken ct)
         {
-            var appointmentType = await context.AppointmentTypes.FindAsync(id, cancellationToken);
+            var appointmentType = await context.AppointmentTypes.FindAsync([id], ct);
 
             if (appointmentType is null)
             {
@@ -74,7 +84,7 @@ namespace VetBooking.api.Services;
             try
             {
                 context.AppointmentTypes.Remove(appointmentType);
-                await context.SaveChangesAsync(cancellationToken);
+                await context.SaveChangesAsync(ct);
             }
 
             catch (DbUpdateException ex)
@@ -86,22 +96,22 @@ namespace VetBooking.api.Services;
         }
 
 
-        public async Task<bool> UpdateAsync(int id, UpdateAppointmentTypeRequest request, CancellationToken cancellationToken)
+        public async Task<bool> UpdateAsync(int id, UpdateAppointmentTypeRequest req, CancellationToken ct)
         {
-            var appointmentType = await context.AppointmentTypes.FindAsync(id, cancellationToken);
+            var appointmentType = await context.AppointmentTypes.FindAsync([id], ct);
 
             if (appointmentType is null)
             {
                 return false;
             }
 
-            appointmentType.Name = request.Name;
-            appointmentType.DurationInMinutes = request.DurationInMinutes;
-            appointmentType.Price = request.Price;
+            appointmentType.Name = req.Name;
+            appointmentType.DurationInMinutes = req.DurationInMinutes;
+            appointmentType.Price = req.Price;
 
             try
             {
-                await context.SaveChangesAsync(cancellationToken);
+                await context.SaveChangesAsync(ct);
             }
 
             catch (DbUpdateException ex)
