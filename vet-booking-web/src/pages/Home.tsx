@@ -4,7 +4,10 @@ import type { DashboardResponse } from "../types";
 import { getJson } from "../api";
 import { navItems } from "../constants/navItems";
 import CalendarDay from "../components/CalendarDay";
-
+import checkMark from "../assets/checkmarksvg.svg";
+import Vets from "../assets/vetssvg.svg";
+import List from "../assets/calendarcheckmarksvg.svg";
+import Paw from "../assets/pawsvg.svg";
 
 const Home = () => {
     const [dashboard, setdashboard] = useState<DashboardResponse | null>(null);
@@ -133,23 +136,35 @@ const Home = () => {
                     <h1 className="text-3xl font-semibold">Clinic Operations Dashboard</h1>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
                         <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
-                            <h3 className="text-slate-600 mb-8 text-xl">Total Appointments</h3>
-                            <p className="font-bold text-4xl">{dashboard.kpis.totalAppointmentsToday}</p>
+                             <div className="flex items-center justify-center row gap-3 mb-4">
+                                <img src={List} alt="" className="w-6 h-6  bg-yellow-100" />
+                                <h3 className="text-slate-600 text-xl xl:text-2xl">Todays Appointments</h3>
+                            </div>
+                            <p className="font-bold text-center text-4xl">{dashboard.kpis.totalAppointmentsToday}</p>
                         </div>
 
                         <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
-                            <h3 className="text-slate-600 mb-8 text-xl">Remaining Appointments </h3>
-                            <p className="font-bold text-4xl">{dashboard.kpis.remainingAppointments}</p>
+                           <div className="flex items-center justify-center row gap-3 mb-4">
+                                <img src={Paw} alt="" className="w-6 h-6 bg-blue-200  rounded-sm" />
+                                <h3 className="text-slate-600 text-xl xl:text-2xl">Remaining Appointments</h3>
+                            </div>
+                            <p className="font-bold text-center text-4xl">{dashboard.kpis.remainingAppointments}</p>
                         </div>
 
                         <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
-                            <h3 className="text-slate-600 mb-8 text-xl">Check-in</h3>
-                            <p className="font-bold text-4xl">{dashboard.kpis.checkInCount}</p>
+                            <div className="flex items-center justify-center row gap-3 mb-4">
+                                <img src={checkMark} alt="" className="w-6 h-6 bg-emerald-200  rounded-full" />
+                                <h3 className="text-slate-600 text-xl xl:text-2xl">Check-in</h3>
+                            </div>
+                            <p className="font-bold text-center text-4xl">{dashboard.kpis.checkInCount}</p>
                         </div>
 
                         <div className="bg-white rounded-xl border border-border shadow-xs p-5 transition-shadow hover:shadow-md">
-                            <h3 className="text-slate-600 mb-8 text-xl">Vets on Duty</h3>
-                            <p className="font-bold text-4xl">{dashboard.kpis.vetsOnDutyCount}</p>
+                            <div className="flex items-center justify-center row gap-3 mb-4">
+                                <img src={Vets} alt="" className="w-6 h-6 bg-gray-300  rounded-full" />
+                                <h3 className="text-slate-600 text-xl xl:text-2xl">Vets on Duty</h3>
+                            </div>
+                            <p className="font-bold text-center text-4xl">{dashboard.kpis.vetsOnDutyCount}</p>
                         </div>
                     </div>
                 </div>
