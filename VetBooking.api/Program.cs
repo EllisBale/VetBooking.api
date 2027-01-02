@@ -1,13 +1,51 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using System.Text;
 using VetBooking.api.Data;
 using VetBooking.api.Middleware;
+using VetBooking.api.Models;
 using VetBooking.api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+
+var jwtKey = builder.Configuration["JWT_KEY"]
+    ?? throw new InvalidOperationException("Missing JWT_KEY configuration.");
+var jwtIssuer = builder.Configuration["JWT_ISSUER"]
+    ?? throw new InvalidOperationException("Missing JWT_ISSUER configuration.");
+var jwtAudience = builder.Configuration["JWT_AUDIENCE"]
+    ?? throw new InvalidOperationException("Missing JWT_AUDIENCE configuration.");
+
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwtIssuer,
+            ValidateAudience = true,
+            ValidAudience = jwtAudience,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.FromSeconds(30)
+
+        };
+    });
+
+
+builder.Services.AddAuthorization();
+
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -38,6 +76,7 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+
 app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
@@ -49,6 +88,8 @@ if (app.Environment.IsDevelopment())
 
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

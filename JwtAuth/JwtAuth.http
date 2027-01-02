@@ -1,0 +1,11 @@
+@JwtAuth_HostAddress = http://localhost:5041
+
+GET {{JwtAuth_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{JwtAuth_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

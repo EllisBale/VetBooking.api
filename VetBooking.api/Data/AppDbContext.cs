@@ -1,8 +1,11 @@
 ﻿namespace VetBooking.api.Data;
+
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using VetBooking.api.Models;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+ 
 {
     public DbSet<Owner> Owners => Set<Owner>();
     public DbSet<Pet> Pets => Set<Pet>();
@@ -11,6 +14,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<WorkingHours> VetWorkingHours => Set<WorkingHours>();
     public DbSet<Appointment> Appointments => Set<Appointment>();
     public DbSet<VetScheduleOverride> VetScheduleOverrides => Set<VetScheduleOverride>();
+    public DbSet<User> Users => Set<User>();
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)     {
